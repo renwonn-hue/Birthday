@@ -1,0 +1,3797 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#161412" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sweet 19!" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F4C44E' stroke='%231C1917' stroke-width='4'/%3E%3Crect x='14' y='32' width='36' height='18' rx='4' fill='%23FFFDF9' stroke='%231C1917' stroke-width='3'/%3E%3Cpath d='M32 12 C37 18 37 25 32 27 C27 25 27 18 32 12 Z' fill='%23E25B45' stroke='%231C1917' stroke-width='2.5'/%3E%3Cline x1='32' y1='27' x2='32' y2='32' stroke='%231C1917' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="manifest" id="pwa-manifest-link" href="" />
+  <title>Selamat Ulang Tahun ke-19! (25 Desember 2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FAF5EC;
+      --bg-card: #FFFDF9;
+      --bg-warm: #F3EAD8;
+      --ink: #1C1917;
+      --ink-muted: #57534E;
+      --ink-soft: #78716C;
+
+      --coral: #E25B45;
+      --coral-soft: #FDECE8;
+      --marigold: #F4C44E;
+      --marigold-soft: #FEF7E1;
+      --sage: #3B7D5B;
+      --sage-soft: #E7F3EC;
+      --rose: #D64B70;
+      --rose-soft: #FCEAF0;
+      --cobalt: #2F5CE8;
+      --cobalt-soft: #EAEFFF;
+
+      --border: 1.5px solid #1C1917;
+      --border-thick: 2px solid #1C1917;
+      --shadow-sm: 2px 2px 0px #1C1917;
+      --shadow: 4px 4px 0px #1C1917;
+      --shadow-lg: 6px 6px 0px #1C1917;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(rgba(28, 25, 23, 0.13) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select, a.btn, [role="button"] {
+      font-family: inherit;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    section[id] {
+      scroll-margin-top: 74px;
+    }
+
+    /* ==========================================================================
+       STAGE 0: DARK ROOM SURPRISE OVERLAY ("NYALAKAN LAMPU KAMAR")
+       ========================================================================== */
+    .dark-room {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #161412;
+      color: #FAF5EC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      text-align: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+      overflow-x: hidden;
+      overflow-y: auto;
+      --spot-x: 50%;
+      --spot-y: 48%;
+    }
+
+    .dark-room::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle 250px at var(--spot-x) var(--spot-y),
+        rgba(244, 196, 78, 0.16),
+        rgba(22, 20, 18, 0.96) 75%
+      );
+      pointer-events: none;
+    }
+
+    .dark-room.lights-on {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .room-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background-color: #FFF9E6;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s ease-out;
+    }
+
+    .room-flash.active {
+      opacity: 0.92;
+    }
+
+    .dark-room-content {
+      position: relative;
+      z-index: 2;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .dark-date-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border: 1.5px solid rgba(244, 196, 78, 0.55);
+      border-radius: 999px;
+      color: var(--marigold);
+      background-color: rgba(244, 196, 78, 0.08);
+      margin-bottom: 18px;
+    }
+
+    .dark-room h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 12px;
+      color: #FFFDF9;
+    }
+
+    .dark-room p {
+      margin: 0 0 28px;
+      font-size: 0.98rem;
+      color: #D6D0C4;
+      max-width: 410px;
+    }
+
+    .light-switch-plate {
+      width: 118px;
+      height: 164px;
+      background-color: #EDE5D5;
+      border: 2.5px solid #1C1917;
+      border-radius: 14px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(244, 196, 78, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+      color: #1C1917;
+    }
+
+    .light-switch-plate:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 0 6px rgba(244, 196, 78, 0.32);
+    }
+
+    .light-switch-plate:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .plate-screw {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid #1C1917;
+      background-color: #C7BFA8;
+    }
+
+    .switch-rocker {
+      width: 46px;
+      height: 76px;
+      border: 2px solid #1C1917;
+      border-radius: 8px;
+      background: linear-gradient(to bottom, #D6CEBC 0%, #FFFDF9 52%, #E25B45 52%, #C94833 100%);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.6), 2px 3px 0 #1C1917;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 0;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+    }
+
+    .switch-hint {
+      margin-top: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      color: var(--marigold);
+      animation: gentlePulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 0.65; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    /* ==========================================================================
+       STICKY FESTIVE TOP NAVIGATION BAR
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background-color: rgba(255, 253, 249, 0.96);
+      border-bottom: var(--border);
+      padding: calc(8px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--marigold);
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .today-live-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border: var(--border);
+      border-radius: 999px;
+      background-color: var(--coral-soft);
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 260px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Tactile Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.2;
+      background-color: var(--bg-card);
+      color: var(--ink);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      user-select: none;
+      text-decoration: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--bg-warm);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--ink);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+    }
+
+    .btn-lg {
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-lg:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .btn-marigold {
+      background-color: var(--marigold);
+      color: var(--ink);
+    }
+
+    .btn-marigold:hover:not(:disabled) {
+      background-color: #eab538;
+    }
+
+    .btn-coral {
+      background-color: var(--coral);
+      color: #FFFDF9;
+    }
+
+    .btn-coral:hover:not(:disabled) {
+      background-color: #cf4a34;
+    }
+
+    .btn-sage {
+      background-color: var(--sage);
+      color: #FFFDF9;
+    }
+
+    .btn-sage:hover:not(:disabled) {
+      background-color: #2f694b;
+    }
+
+    /* Animated Equalizer Bars for Music Button */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+      width: 13px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      background-color: currentColor;
+      border-radius: 1px;
+    }
+
+    .is-playing .eq-bar:nth-child(1) { animation: eqBounce 0.55s infinite alternate ease-in-out; }
+    .is-playing .eq-bar:nth-child(2) { animation: eqBounce 0.4s infinite alternate-reverse ease-in-out; }
+    .is-playing .eq-bar:nth-child(3) { animation: eqBounce 0.65s infinite alternate ease-in-out; }
+
+    @keyframes eqBounce {
+      from { height: 3px; }
+      to { height: 13px; }
+    }
+
+    /* ==========================================================================
+       OVERHEAD BUNTING GARLAND & PAGE CONTAINER
+       ========================================================================== */
+    .bunting-strip {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      transform: translateY(-100%);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+
+    body.party-started .bunting-strip {
+      transform: translateY(0);
+    }
+
+    .bunting-svg {
+      width: 100%;
+      max-width: 1200px;
+      height: auto;
+      min-height: 44px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .page-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 18px 16px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-card {
+      background-color: var(--bg-card);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      position: relative;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border: var(--border);
+      border-radius: 6px;
+      background-color: var(--marigold-soft);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      max-width: 640px;
+    }
+
+    /* ==========================================================================
+       SECTION 1: HERO CELEBRATION & POLAROID FRAME
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-date-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border: var(--border);
+      border-radius: 6px;
+      background-color: var(--marigold);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.05rem, 4.8vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+    }
+
+    .hero-headline .highlight-name {
+      color: var(--coral);
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 5px;
+      text-decoration-color: var(--marigold);
+    }
+
+    .hero-lead {
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      margin: 0 0 22px;
+      line-height: 1.65;
+    }
+
+    .hero-lead strong {
+      color: var(--ink);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Polaroid Frame */
+    .polaroid-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .polaroid-card {
+      position: relative;
+      width: 100%;
+      max-width: 315px;
+      background-color: #FFFDF9;
+      border: var(--border-thick);
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      padding: 14px 14px 18px;
+      transform: rotate(2deg);
+      transition: transform 0.2s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-3px);
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 104px;
+      height: 26px;
+      background-color: rgba(244, 196, 78, 0.78);
+      border: 1.5px dashed rgba(28, 25, 23, 0.45);
+      z-index: 3;
+    }
+
+    .polaroid-photo-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: var(--border);
+      border-radius: 6px;
+      background-color: var(--marigold-soft);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #polaroid-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    #polaroid-default-art {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .polaroid-age-sticker {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background-color: var(--coral);
+      color: #FFFDF9;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .polaroid-caption {
+      margin: 12px 0 4px;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .polaroid-subdate {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .polaroid-upload-bar {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       SECTION 2: LIVE TIME CAPSULE (SECONDS ALIVE UNTIL TODAY)
+       ========================================================================== */
+    .time-capsule-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0 16px;
+    }
+
+    .time-box {
+      border: var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-paper);
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .time-box.highlight {
+      background-color: var(--coral-soft);
+    }
+
+    .time-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 4px;
+      word-break: break-all;
+    }
+
+    .time-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .milestone-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .milestone-item {
+      border: 1.5px dashed rgba(28, 25, 23, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      background-color: #FFFDF9;
+      font-size: 0.84rem;
+    }
+
+      .milestone-item strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--coral);
+      margin-bottom: 3px;
+    }
+
+    /* Special December 25 Statistics Infographic Grid */
+    .dec25-divider {
+      margin: 26px 0 22px;
+      border-top: 1.5px dashed rgba(28, 25, 23, 0.25);
+    }
+
+    .dec25-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .stats-25-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-25-card {
+      border: var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-paper);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stat-25-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stat-25-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background-color: var(--marigold);
+    }
+
+    .stat-25-tag.coral {
+      background-color: var(--coral);
+      color: #FFFDF9;
+    }
+
+    .stat-25-tag.sage {
+      background-color: var(--sage);
+      color: #FFFDF9;
+    }
+
+    .stat-25-tag.cobalt {
+      background-color: var(--cobalt);
+      color: #FFFDF9;
+    }
+
+    .stat-25-big {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ink);
+      margin: 2px 0;
+    }
+
+    .stat-25-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .stat-25-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .stat-25-bar-track {
+      width: 100%;
+      height: 10px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background-color: #FFFDF9;
+      overflow: hidden;
+    }
+
+    .stat-25-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .stat-25-bar-caption {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-soft);
+    }
+
+    .stat-25-desc {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .next-dec25-banner {
+      margin-top: 16px;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--marigold-soft);
+      padding: 11px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       SECTION 3: INTERACTIVE BIRTHDAY CAKE & WISH CANDLES
+       ========================================================================== */
+    .cake-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .cake-arena {
+      position: relative;
+      border: var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-paper);
+      padding: 18px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 350px;
+    }
+
+    .cake-top-status {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: auto;
+    }
+
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border: var(--border);
+      border-radius: 999px;
+      background-color: var(--bg-card);
+    }
+
+    .candle-bubble {
+      display: none;
+      max-width: 320px;
+      background-color: var(--marigold);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      margin: 8px auto 4px;
+      position: relative;
+    }
+
+    .candle-bubble.visible {
+      display: block;
+      animation: popIn 0.22s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.88) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    #party-cake-svg {
+      width: 100%;
+      max-width: 430px;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .cake-candle {
+      cursor: pointer;
+    }
+
+    .cake-flame {
+      animation: flicker 0.85s infinite alternate ease-in-out;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .cake-candle:nth-child(odd) .cake-flame {
+      animation-duration: 0.7s;
+    }
+
+    .cake-candle.extinguished .cake-flame {
+      opacity: 0;
+      transform: scale(0.15);
+      pointer-events: none;
+      animation: none;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.06, 0.95) rotate(2deg); }
+      100% { transform: scale(0.95, 1.06) rotate(-1deg); }
+    }
+
+    .cake-smoke {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cake-candle.smoke-active .cake-smoke {
+      animation: smokeUp 0.95s ease-out forwards;
+    }
+
+    @keyframes smokeUp {
+      0% { opacity: 0.85; transform: translateY(0) scale(0.85); }
+      100% { opacity: 0; transform: translateY(-24px) scale(1.3); }
+    }
+
+    .wish-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-card);
+    }
+
+    .input-box:focus {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 1px;
+    }
+
+    .mic-card {
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-paper);
+      padding: 12px 14px;
+    }
+
+    .mic-bar-track {
+      position: relative;
+      height: 14px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+
+    .mic-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--sage);
+      transition: width 0.06s linear;
+    }
+
+    .mic-bar-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 40%;
+      width: 2px;
+      background-color: var(--coral);
+    }
+
+    .sealed-wish-card {
+      display: none;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--sage-soft);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sealed-wish-card.visible {
+      display: block;
+      animation: popIn 0.25s ease-out;
+    }
+
+    /* ==========================================================================
+       SECTION 4: POP 6 BIRTHDAY WISH BALLOONS
+       ========================================================================== */
+    .balloons-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .balloons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .balloon-slot {
+      min-height: 195px;
+      border: var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-paper);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .balloon-slot.unpopped {
+      cursor: pointer;
+    }
+
+    .balloon-slot.unpopped:hover {
+      background-color: var(--marigold-soft);
+      transform: translateY(-2px);
+    }
+
+    .balloon-svg-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: floatBalloon 2.8s infinite alternate ease-in-out;
+    }
+
+    .balloon-slot:nth-child(even) .balloon-svg-btn {
+      animation-duration: 3.3s;
+      animation-delay: 0.3s;
+    }
+
+    @keyframes floatBalloon {
+      from { transform: translateY(4px) rotate(-2deg); }
+      to { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    .balloon-tap-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .wish-reveal-content {
+      animation: popIn 0.26s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wish-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background-color: var(--marigold);
+    }
+
+    .wish-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 2px 0 0;
+    }
+
+    .wish-card-text {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       SECTION 5: UNBOXING GIFT BOX & HEARTFELT LETTER
+       ========================================================================== */
+    .gift-stage {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gift-interactive-box {
+      width: 100%;
+      max-width: 500px;
+      border: var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-paper);
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, background-color 0.18s ease;
+    }
+
+    .gift-interactive-box:hover {
+      background-color: var(--marigold-soft);
+      transform: translateY(-2px);
+    }
+
+    .gift-wiggle {
+      animation: giftWiggle 2.2s infinite ease-in-out;
+      transform-origin: center bottom;
+    }
+
+    @keyframes giftWiggle {
+      0%, 75%, 100% { transform: rotate(0deg); }
+      80% { transform: rotate(-4deg); }
+      85% { transform: rotate(4deg); }
+      90% { transform: rotate(-3deg); }
+      95% { transform: rotate(2deg); }
+    }
+
+    /* Unfolded Printed Birthday Letter */
+    .letter-paper {
+      display: none;
+      width: 100%;
+      max-width: 720px;
+      background-color: #FFFDF8;
+      border: var(--border-thick);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 30px 28px;
+      position: relative;
+    }
+
+    .letter-paper.open {
+      display: block;
+      animation: popIn 0.32s ease-out;
+    }
+
+    .letter-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1.5px dashed rgba(28, 25, 23, 0.25);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .letter-salutation {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 4px 0 0;
+    }
+
+    .postage-stamp {
+      width: 82px;
+      height: 94px;
+      border: 1.5px dashed var(--ink);
+      background-color: var(--coral-soft);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      transform: rotate(3deg);
+      flex-shrink: 0;
+    }
+
+    .letter-body-copy {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--ink);
+      white-space: pre-line;
+      margin-bottom: 24px;
+    }
+
+    .letter-footer-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-top: 1.5px dashed rgba(28, 25, 23, 0.25);
+      padding-top: 16px;
+    }
+
+    .letter-signature {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--coral);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       QUICK EDIT MODAL (NAMA, USIA, FOTO, SURAT)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background-color: rgba(28, 25, 23, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: var(--border-thick);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 22px;
+    }
+
+    .form-field {
+      margin-bottom: 13px;
+    }
+
+    .form-field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    /* Toast Notifications */
+    .toast-container {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(360px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background-color: var(--bg-card);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      animation: popIn 0.2s ease-out;
+    }
+
+    .toast.ok { background-color: var(--sage-soft); }
+    .toast.warn { background-color: var(--marigold); }
+
+    /* Fullscreen Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 110;
+    }
+
+    /* Modal Drag Handle (visible on Android Phone Bottom Sheet) */
+    .sheet-handle {
+      display: none;
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background-color: rgba(28, 25, 23, 0.25);
+      margin: 0 auto 14px;
+    }
+
+    /* ==========================================================================
+       ANDROID PHONE & TABLET BOTTOM THUMB NAVIGATION DOCK
+       ========================================================================== */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    /* ==========================================================================
+       DEVICE-TAILORED RESPONSIVE ARCHITECTURE (TABLET & ANDROID PHONE)
+       ========================================================================== */
+
+    /* 1. Touch Devices (Android Phones & Tablets): prevent input auto-zoom & adapt hints */
+    @media (max-width: 1024px) {
+      .input-box {
+        font-size: 16px;
+      }
+
+      .btn {
+        min-height: 44px;
+      }
+
+      .btn-sm {
+        min-height: 40px;
+      }
+
+      .page-wrap {
+        padding-bottom: calc(104px + env(safe-area-inset-bottom));
+      }
+
+      .toast-container {
+        bottom: calc(84px + env(safe-area-inset-bottom));
+        right: 14px;
+        left: 14px;
+        max-width: 420px;
+        margin-left: auto;
+      }
+
+      /* Show Thumb Navigation Bar once lights are ON */
+      body.party-started .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        position: fixed;
+        z-index: 55;
+        background-color: #FFFDF9;
+        border: var(--border-thick);
+      }
+
+      .mob-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 7px 4px;
+        min-height: 54px;
+        text-decoration: none;
+        color: var(--ink-muted);
+        font-size: 0.69rem;
+        font-weight: 700;
+        border-radius: 10px;
+        transition: background-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+      }
+
+      .mob-nav-item:active {
+        transform: scale(0.95);
+      }
+
+      .mob-nav-item.active {
+        color: var(--ink);
+        background-color: var(--marigold);
+        box-shadow: 1.5px 1.5px 0px #1C1917;
+      }
+
+      .mob-nav-item svg {
+        flex-shrink: 0;
+      }
+    }
+
+    /* 2. TABLET PORTRAIT & TABLET LANDSCAPE (600px - 1024px) */
+    @media (min-width: 600px) and (max-width: 1024px) {
+      body.party-started .mobile-bottom-nav {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        width: calc(100% - 32px);
+        max-width: 540px;
+        padding: 5px;
+        gap: 4px;
+        border-radius: 16px;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .section-card {
+        padding: 24px 22px;
+      }
+
+      /* Symmetrical 5-item Time Capsule on Tablet (3 top + 2 bottom, zero empty holes!) */
+      .time-capsule-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .time-capsule-grid .time-box:nth-child(1),
+      .time-capsule-grid .time-box:nth-child(2),
+      .time-capsule-grid .time-box:nth-child(3) {
+        grid-column: span 2;
+      }
+      .time-capsule-grid .time-box:nth-child(4),
+      .time-capsule-grid .time-box:nth-child(5) {
+        grid-column: span 3;
+      }
+
+      /* 6 Statistics Cards: Clean 2x3 Symmetrical Tablet Grid */
+      .stats-25-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      /* 6 Wish Balloons: Clean 3x2 Interactive Party Grid on Tablet */
+      .balloons-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    /* Tablet Portrait Specific Adjustments (600px - 880px) */
+    @media (min-width: 680px) and (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.88fr;
+        gap: 20px;
+      }
+
+      .hero-headline {
+        font-size: clamp(1.85rem, 3.6vw, 2.35rem);
+      }
+
+      .polaroid-card {
+        max-width: 270px;
+      }
+    }
+
+    @media (max-width: 759px) {
+      .cake-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 679px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .milestone-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 3. ANDROID SMARTPHONE PORTRAIT (< 600px) */
+    @media (max-width: 599px) {
+      body.party-started .mobile-bottom-nav {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        border-radius: 16px 16px 0 0;
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        gap: 3px;
+        box-shadow: 0 -3px 14px rgba(28, 25, 23, 0.08);
+      }
+
+      /* Keep Topbar Strictly Single-Row & Compact on Android Phones */
+      .topbar-inner {
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+
+      .topbar-left {
+        gap: 7px;
+        flex: 1 1 auto;
+      }
+
+      .brand-emblem {
+        width: 32px;
+        height: 32px;
+      }
+
+      .today-live-badge {
+        max-width: 150px;
+        font-size: 0.68rem;
+        padding: 3px 8px;
+      }
+
+      .topbar-actions {
+        flex-wrap: nowrap;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+
+      .topbar-actions .btn-sm {
+        padding: 6px 9px;
+        font-size: 0.73rem;
+        min-height: 38px;
+      }
+
+      /* Condense secondary topbar labels on narrow phone screens */
+      .hide-label-phone {
+        display: none;
+      }
+
+      .page-wrap {
+        padding: 14px 12px calc(94px + env(safe-area-inset-bottom));
+        gap: 18px;
+      }
+
+      .section-card {
+        padding: 18px 14px;
+        border-radius: 16px;
+      }
+
+      .hero-date-banner {
+        font-size: 0.7rem;
+        padding: 4px 9px;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-headline {
+        font-size: clamp(1.75rem, 7.2vw, 2.2rem);
+        text-align: center;
+      }
+
+      .hero-lead {
+        font-size: 0.93rem;
+        text-align: center;
+        margin-bottom: 18px;
+      }
+
+      .hero-cta-row {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+      }
+
+      .hero-cta-row .btn-lg {
+        width: 100%;
+      }
+
+      .polaroid-card {
+        max-width: 282px;
+        transform: rotate(1deg);
+      }
+
+      /* Time Capsule: 2x2 + Full-width Live Seconds Banner */
+      .time-capsule-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .time-capsule-grid .time-box {
+        padding: 13px 10px;
+      }
+
+      .time-capsule-grid .time-box:last-child {
+        grid-column: 1 / -1;
+      }
+
+      /* Statistics Cards: Clean Full-Width Cards on Phone */
+      .stats-25-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+      }
+
+      .next-dec25-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 0.72rem;
+        gap: 4px;
+      }
+
+      /* Cake Stage Compact on Phone */
+      .cake-arena {
+        min-height: 280px;
+        padding: 14px 10px 8px;
+      }
+
+      /* 6 Balloons in Thumb-Friendly 2x3 Grid on Android Phone! */
+      .balloons-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .balloon-slot {
+        min-height: 168px;
+        padding: 11px 9px;
+      }
+
+      .wish-card-title {
+        font-size: 0.94rem;
+      }
+
+      .wish-card-text {
+        font-size: 0.77rem;
+      }
+
+      .letter-paper {
+        padding: 20px 15px;
+      }
+
+      .letter-salutation {
+        font-size: 1.22rem;
+      }
+
+      .letter-body-copy {
+        font-size: 0.94rem;
+        line-height: 1.72;
+      }
+
+      .letter-footer-row .btn {
+        width: 100%;
+      }
+
+      /* Native Android Bottom-Sheet Modal on Smartphones */
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .modal-box {
+        max-width: 100%;
+        max-height: 90vh;
+        max-height: 90dvh;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        border-radius: 20px 20px 0 0;
+        padding: 14px 16px calc(20px + env(safe-area-inset-bottom));
+        box-shadow: 0 -6px 24px rgba(28, 25, 23, 0.25);
+        animation: slideUpSheet 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .sheet-handle {
+        display: block;
+      }
+    }
+
+    @keyframes slideUpSheet {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    /* Ultra-small Android phones (< 345px) */
+    @media (max-width: 345px) {
+      .balloons-grid {
+        grid-template-columns: 1fr;
+      }
+      .today-live-badge {
+        max-width: 112px;
+      }
+    }
+
+    /* 4. ANDROID LANDSCAPE PHONE (Short Viewport Height) */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .dark-room-content {
+        max-width: 680px;
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 20px;
+        align-items: center;
+        text-align: left;
+      }
+
+      .dark-room-text-col {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .dark-room-switch-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .dark-room p {
+        margin-bottom: 0;
+      }
+
+      .light-switch-plate {
+        width: 102px;
+        height: 138px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="room-flash" class="room-flash" aria-hidden="true"></div>
+
+  <!-- Hidden File Input for Quick Photo Upload -->
+  <input type="file" id="hidden-photo-input" accept="image/*" style="display:none;" />
+
+  <!-- ========================================================================
+       STAGE 0: RUANGAN GELAP ("NYALAKAN LAMPU KAMAR")
+       ======================================================================== -->
+  <div id="dark-room" class="dark-room" role="dialog" aria-modal="true" aria-labelledby="dark-room-title">
+    <div class="dark-room-content">
+      <div class="dark-room-text-col" style="display:flex; flex-direction:column; align-items:inherit;">
+        <div class="dark-date-pill">ULTAH 25 DES 2026 • MAAF BARU TERKIRIM <span data-bind="spokenTodayShort">HARI INI</span></div>
+        <h1 id="dark-room-title">Eh, kok gelap? Tenang, bukan mati lampu kok...</h1>
+        <p>
+          Ada kejutan yang maaf banget baru sempet mendarat <strong>hari ini (<span data-bind="spokenTodayDateOnly">hari ini</span>)</strong> buat yang tanggal <strong>25 Desember 2026</strong> lalu ulang tahun ke-<strong><span data-bind="age">19</span></strong>. Coba nyalain dulu saklar lampunya!
+        </p>
+      </div>
+
+      <div class="dark-room-switch-col" style="display:flex; flex-direction:column; align-items:center;">
+        <button type="button" id="btn-light-switch" class="light-switch-plate" aria-label="Nyalakan lampu kejutan ulang tahun">
+          <span class="plate-screw" aria-hidden="true"></span>
+          <span class="switch-rocker" aria-hidden="true">
+            <span style="color:#1C1917;">ON</span>
+            <span style="color:#FFFDF9;">OFF</span>
+          </span>
+          <span class="plate-screw" aria-hidden="true"></span>
+        </button>
+
+        <div class="switch-hint" id="switch-hint-label">[ SENTUH / KLIK SAKLAR LAMPU ]</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       STICKY FESTIVE TOPBAR
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path>
+            <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path>
+            <path d="M2 21h20"></path>
+            <path d="M7 8v3"></path>
+            <path d="M12 8v3"></path>
+            <path d="M17 8v3"></path>
+            <path d="M7 4h.01"></path>
+            <path d="M12 4h.01"></path>
+            <path d="M17 4h.01"></path>
+          </svg>
+        </span>
+        <span class="today-live-badge" data-bind="bdayBadge">SPESIAL 25 DESEMBER</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-music-toggle" class="btn btn-sm" aria-pressed="false" title="Putar atau jeda musik ulang tahun">
+          <span class="eq-bars" aria-hidden="true">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </span>
+          <span id="music-btn-text">Musik: OFF</span>
+        </button>
+
+        <button type="button" id="btn-replay-dark" class="btn btn-sm" title="Matikan lampu untuk mengulangi kejutan" aria-label="Ulangi kejutan lampu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6"></path>
+            <path d="M10 22h4"></path>
+            <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+          </svg>
+          <span class="hide-label-phone">Ulangi Kejutan</span>
+        </button>
+
+        <button type="button" id="btn-open-edit" class="btn btn-sm btn-marigold" aria-label="Edit nama, usia, foto, dan surat">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span>Edit<span class="hide-label-phone"> Cepat</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- OVERHEAD PARTY BUNTING GARLAND -->
+  <div class="bunting-strip" aria-hidden="true">
+    <svg class="bunting-svg" viewBox="0 0 1200 58" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0 4 Q150 28 300 6 Q450 28 600 6 Q750 28 900 6 Q1050 28 1200 4" stroke="#1C1917" stroke-width="2" fill="none" />
+      <polygon points="35,9 95,15 62,52" fill="#E25B45" stroke="#1C1917" stroke-width="1.8" />
+      <polygon points="115,16 175,18 145,54" fill="#F4C44E" stroke="#1C1917" stroke-width="1.8" />
+      <polygon points="195,17 255,11 226,50" fill="#3B7D5B" stroke="#1C1917" stroke-width="1.8" />
+      <polygon points="335,10 395,16 362,52" fill="#2F5CE8" stroke="#1C1917" stroke-width="1.8" />
+      <polygon points="415,17 475,17 445,54" fill="#D64B70" stroke="#1C1917" stroke-width="1.8" />
+      <polygon points="495,16 555,10 526,50" fill="#F4C44E" stroke="#1C1917" stroke-width="1.8" />
+      <polygon points="635,10 695,16 662,52" fill="#E25B45" stroke="#1C1917" stroke-width="1.8" />
+      <polygon points="715,17 775,17 745,54" fill="#3B7D5B" stroke="#1C1917" stroke-width="1.8" />
+      <polygon points="795,16 855,10 826,50" fill="#2F5CE8" stroke="#1C1917" stroke-width="1.8" />
+      <polygon points="935,10 995,16 962,52" fill="#F4C44E" stroke="#1C1917" stroke-width="1.8" />
+      <polygon points="1015,17 1075,17 1045,54" fill="#D64B70" stroke="#1C1917" stroke-width="1.8" />
+      <polygon points="1095,16 1155,9 1126,50" fill="#3B7D5B" stroke="#1C1917" stroke-width="1.8" />
+    </svg>
+  </div>
+
+  <main class="page-wrap">
+    <!-- ======================================================================
+         SECTION 1: HERO PESTA ULANG TAHUN HARI INI & POLAROID KENANGAN
+         ====================================================================== -->
+    <section id="sec-hero" class="section-card" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-date-banner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span id="hero-bday-banner-text">ULTAH 25 DES 2026 • MAAF BARU DIKIRIM HARI INI</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-headline">
+            Selamat Ulang Tahun, <span class="highlight-name" data-bind="name">Nabila Rahyana Aji</span>!
+          </h1>
+
+          <p class="hero-lead">
+            Selamat ulang tahun yang ke-<strong><span data-bind="age">19</span></strong> ya!
+            Maaf banget baru sempet ngasih kejutan kecil ini <strong>hari ini (<span data-bind="spokenTodayDateOnly">hari ini</span>)</strong>, padahal ultahmu udah dari <strong>Jumat, 25 Desember 2026</strong>. Telat dikit nggak apa-apa lah ya, yang penting doanya tetep paling tulus! Makasih udah jadi sahabat yang asik, baik, dan selalu seru diajak cerita.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#ritual-kue" class="btn btn-lg btn-coral">
+              <span>Tiup Lilin Ulang Tahun</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </a>
+
+            <button type="button" id="btn-hero-confetti" class="btn btn-lg btn-marigold">
+              <span>Tembakkan Konfeti!</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Polaroid Memory Card -->
+        <div class="polaroid-stage">
+          <div class="polaroid-card">
+            <div class="washi-tape" aria-hidden="true"></div>
+            <div class="polaroid-photo-box">
+              <img id="polaroid-img" alt="Foto kenangan ulang tahun" />
+
+              <!-- Default Bespoke Editorial Birthday Illustration when no photo is uploaded yet -->
+              <svg id="polaroid-default-art" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi perayaan ulang tahun">
+                <rect width="300" height="300" fill="#FEF7E1" />
+                <circle cx="150" cy="150" r="108" fill="#FFFDF9" stroke="#1C1917" stroke-width="2" stroke-dasharray="6 5" />
+                <!-- Decorative party confetti shapes -->
+                <rect x="48" y="54" width="14" height="8" rx="2" transform="rotate(-20 48 54)" fill="#E25B45" stroke="#1C1917" stroke-width="1.5" />
+                <rect x="236" y="64" width="14" height="8" rx="2" transform="rotate(25 236 64)" fill="#3B7D5B" stroke="#1C1917" stroke-width="1.5" />
+                <circle cx="62" cy="222" r="6" fill="#2F5CE8" stroke="#1C1917" stroke-width="1.5" />
+                <circle cx="240" cy="215" r="7" fill="#D64B70" stroke="#1C1917" stroke-width="1.5" />
+                <!-- Birthday Crown Emblem -->
+                <path d="M92 178 L78 108 L122 136 L150 92 L178 136 L222 108 L208 178 Z" fill="#F4C44E" stroke="#1C1917" stroke-width="2.4" stroke-linejoin="round" />
+                <rect x="92" y="178" width="116" height="20" rx="4" fill="#E25B45" stroke="#1C1917" stroke-width="2.4" />
+                <circle cx="78" cy="104" r="6" fill="#FFFDF9" stroke="#1C1917" stroke-width="2" />
+                <circle cx="150" cy="88" r="7" fill="#FFFDF9" stroke="#1C1917" stroke-width="2" />
+                <circle cx="222" cy="104" r="6" fill="#FFFDF9" stroke="#1C1917" stroke-width="2" />
+                <!-- Ribbon Banner inside illustration -->
+                <rect x="54" y="216" width="192" height="32" rx="6" fill="#FFFDF9" stroke="#1C1917" stroke-width="2" />
+                <text x="150" y="236" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-weight="700" font-size="11" fill="#1C1917">SWEET 19 • 25 DES '26</text>
+              </svg>
+
+              <span class="polaroid-age-sticker">25 DES '26 • <span data-bind="age">19</span> THN</span>
+            </div>
+
+            <p class="polaroid-caption" data-bind="caption">Edisi Sweet 19!</p>
+            <div class="polaroid-subdate">Ultah <span data-bind="bdayShort">25.12.2026</span> • Maaf baru dikirim <span data-bind="spokenTodayShort">Hari Ini</span></div>
+          </div>
+
+          <div class="polaroid-upload-bar">
+            <button type="button" id="btn-quick-photo" class="btn btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Pasang Foto Ulang Tahun</span>
+            </button>
+            <button type="button" id="btn-remove-photo" class="btn btn-sm" style="display:none;">Hapus Foto</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: KAPSUL WAKTU & STATISTIK 25 DESEMBER 2026 S.D. HARI INI
+         ====================================================================== -->
+    <section id="sec-stats" class="section-card" aria-labelledby="capsule-heading">
+      <span class="section-kicker">REKAP WAKTU 25 DESEMBER 2026 → HARI INI</span>
+      <h2 id="capsule-heading" class="section-title">
+        Udah Sejauh Ini Perjalananmu!
+      </h2>
+      <p class="section-desc">
+        Dihitung sejak kamu lahir hari <strong><span data-bind="birthDateFull">Selasa, 25 Desember 2007</span></strong>, naik ke umur <strong><span data-bind="age">19</span></strong> pas <strong>25 Desember 2026</strong>, sampai kejutan ini mendarat <strong>hari ini (<span data-bind="spokenTodayLong">hari ini</span>)</strong>:
+      </p>
+
+      <div class="time-capsule-grid" aria-live="off">
+        <div class="time-box">
+          <span class="time-num" id="count-years">19</span>
+          <span class="time-label">Tahun (25 Des '26)</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="count-months">228</span>
+          <span class="time-label">Bulan Lewat</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="count-days">6.941</span>
+          <span class="time-label">Hari di Bumi</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="count-hours">166.606</span>
+          <span class="time-label">Jam Hidup</span>
+        </div>
+        <div class="time-box highlight">
+          <span class="time-num" id="count-seconds">599.784.000</span>
+          <span class="time-label">Detik Jalan Terus</span>
+        </div>
+      </div>
+
+      <div class="milestone-strip">
+        <div class="milestone-item">
+          <strong>LAHIR • 25 DES <span data-bind="birthYear">2007</span></strong>
+          Hari <strong style="display:inline; color:var(--ink);" data-bind="birthDayName">Selasa</strong>, 25 Desember <span data-bind="birthYear">2007</span> — pertama kali kamu hadir bikin dunia makin rame.
+        </div>
+        <div class="milestone-item">
+          <strong>ULTAH KE-<span data-bind="age">19</span> • 25 DES 2026</strong>
+          Resmi masuk umur <strong><span data-bind="age">19</span> tahun</strong> pas Jumat, 25 Desember 2026—angka terakhir di kepala satu!
+        </div>
+        <div class="milestone-item">
+          <strong id="milestone-hplus-title">MAAF BARU DIKIRIM • HARI INI</strong>
+          <span id="milestone-hplus-desc">Maaf ya baru sempet terkirim hari ini, walau telat dikit tapi doanya tetep full 100%!</span>
+        </div>
+      </div>
+
+      <div class="dec25-divider"></div>
+
+      <div class="dec25-header-row">
+        <div>
+          <span class="section-kicker" style="background-color:var(--coral-soft); margin-bottom:6px;">SERBA-SERBI 25 DESEMBER 2026</span>
+          <h3 style="margin:0; font-family:var(--font-serif); font-size:1.35rem;">
+            Fakta Seru Soal Tanggal Ulang Tahunmu
+          </h3>
+        </div>
+        <span class="status-pill" id="stat-subject-pill">EDISI 19 TAHUN • 25/12</span>
+      </div>
+
+      <div class="stats-25-grid">
+        <!-- Stat 1: New Age Uptime & Apology Delivery -->
+        <article class="stat-25-card">
+          <div>
+            <div class="stat-25-top">
+              <span class="stat-25-tag sage" id="stat-hplus-tag">MAAF TELAT H+2</span>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700;">MASIH SAH!</span>
+            </div>
+            <div class="stat-25-big" id="stat-since-bday">+2 Hari</div>
+            <h4 class="stat-25-title">Lewat Dikit Dari 25 Des 2026</h4>
+          </div>
+          <div class="stat-25-bar-wrap">
+            <div class="stat-25-bar-track" title="Jarak dari 25 Desember 2026 sampai tanggal pengiriman hari ini">
+              <div class="stat-25-bar-fill" id="stat-weekend-bar" style="width: 100%; background-color: var(--sage);"></div>
+            </div>
+            <div class="stat-25-bar-caption">
+              <span>Ultah: 25.12.2026</span>
+              <span>Maaf dikirim: <span data-bind="spokenTodayShort">Hari Ini</span></span>
+            </div>
+          </div>
+          <p class="stat-25-desc" id="stat-since-desc">
+            Maaf banget baru kekirim hari ini ya! Hitung-hitung memperpanjang suasana ultah ke-<span data-bind="age">19</span> kamu biar nggak cuma sehari doang.
+          </p>
+        </article>
+
+        <!-- Stat 2: Exact Moon Phase on Night of 25 Dec 2026 (98.1% Full Cold Moon!) -->
+        <article class="stat-25-card">
+          <div>
+            <div class="stat-25-top">
+              <span class="stat-25-tag cobalt">MALAM 25 DES 2026</span>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700;">FULL MOON</span>
+            </div>
+            <div class="stat-25-big">98,1% Purnama</div>
+            <h4 class="stat-25-title">Bulan Pas Hari Ultahmu</h4>
+          </div>
+          <div class="stat-25-bar-wrap">
+            <div class="stat-25-bar-track">
+              <div class="stat-25-bar-fill" style="width: 98.1%; background-color: var(--cobalt);"></div>
+            </div>
+            <div class="stat-25-bar-caption">
+              <span>Cahaya Bulan 25/12/2026</span>
+              <span>98,1% Terang</span>
+            </div>
+          </div>
+          <p class="stat-25-desc">
+            Fun fact beneran: pas malam <strong>25 Desember 2026</strong>, langit lagi terang-terangnya karena pas kena fase <strong>Bulan Purnama Desember (98,1%)</strong>!
+          </p>
+        </article>
+
+        <!-- Stat 3: 2026 Calendar Progress (Day 359 of 365 = 98.36% of 2026) -->
+        <article class="stat-25-card">
+          <div>
+            <div class="stat-25-top">
+              <span class="stat-25-tag">KALENDER 2026</span>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700;">HARI KE-359 / 365</span>
+            </div>
+            <div class="stat-25-big">98,36% Tahun '26</div>
+            <h4 class="stat-25-title">Tim Ultah Penghujung Tahun</h4>
+          </div>
+          <div class="stat-25-bar-wrap">
+            <div class="stat-25-bar-track">
+              <div class="stat-25-bar-fill" style="width: 98.36%; background-color: var(--marigold);"></div>
+            </div>
+            <div class="stat-25-bar-caption">
+              <span>1 Jan 2026</span>
+              <span>25 Des 2026 (H-6 ke 2027)</span>
+            </div>
+          </div>
+          <p class="stat-25-desc">
+            Ultah tanggal <strong>25 Desember 2026</strong> jatuh di <strong>hari ke-359</strong>. Cuma selisih 6 hari sebelum ganti tahun ke <strong>2027</strong>—penutup tahun paling pas!
+          </p>
+        </article>
+
+        <!-- Stat 4: World's Rarest Birthday -->
+        <article class="stat-25-card">
+          <div>
+            <div class="stat-25-top">
+              <span class="stat-25-tag coral">TOP #1 LANGKA</span>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700;">1 : 550 ORANG</span>
+            </div>
+            <div class="stat-25-big">0,18% Populasi</div>
+            <h4 class="stat-25-title">Tanggal Lahir Paling Langka</h4>
+          </div>
+          <div class="stat-25-bar-wrap">
+            <div class="stat-25-bar-track">
+              <div class="stat-25-bar-fill" style="width: 65%; background-color: var(--coral);"></div>
+            </div>
+            <div class="stat-25-bar-caption">
+              <span>25 Des: 0,18%</span>
+              <span>Hari lain: 0,27%</span>
+            </div>
+          </div>
+          <p class="stat-25-desc">
+            Menurut data kelahiran dunia, <strong>25 Desember</strong> itu tanggal lahir paling langka nomor 1 selain 29 Februari. Fix edisi terbatas sih ini!
+          </p>
+        </article>
+
+        <!-- Stat 5: 100% Holiday Record up to 2026 & Solar Orbit -->
+        <article class="stat-25-card">
+          <div>
+            <div class="stat-25-top">
+              <span class="stat-25-tag sage">REKOR S.D. 2026</span>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700;" id="stat-holiday-badge">20x LIBUR</span>
+            </div>
+            <div class="stat-25-big" id="stat-holiday-count">20x Tanggal Merah</div>
+            <h4 class="stat-25-title">Selalu Libur &amp; <span id="stat-inline-leaps">5</span>x Kabisat</h4>
+          </div>
+          <p class="stat-25-desc">
+            Dari 25 Des <span data-bind="birthYear">2007</span> sampai <strong>25 Des 2026</strong>, udah <strong id="stat-holiday-inline">20 kali</strong> sedunia ikut libur pas kamu ultah, muterin matahari <strong id="stat-orbit-km">17.860 Juta km</strong> &amp; ngelewatin <strong id="stat-inline-leaps-2">5</strong> tahun kabisat.
+          </p>
+        </article>
+
+        <!-- Stat 6: Biometrics up to Dec 2026 -->
+        <article class="stat-25-card">
+          <div>
+            <div class="stat-25-top">
+              <span class="stat-25-tag coral">DETAK HIDUP</span>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700;">25/12/<span data-bind="birthYearShort">07</span> — 12/26</span>
+            </div>
+            <div class="stat-25-big" id="stat-heartbeats">~759,7 Juta</div>
+            <h4 class="stat-25-title">Detak Jantung Sejak Lahir</h4>
+          </div>
+          <p class="stat-25-desc">
+            Plus sekitar <strong id="stat-breaths">~159,9 juta</strong> tarikan napas yang udah nemenin kamu ketawa, capek, dan bertahan keren sampai umur <span data-bind="age">19</span> tahun ini!
+          </p>
+        </article>
+      </div>
+
+      <div class="next-dec25-banner">
+        <span>ULTAH: <strong>25 DES 2026</strong> • MAAF BARU DIKIRIM: <strong data-bind="spokenTodayDateOnly">HARI INI</strong></span>
+        <span id="next-dec25-countdown">Menghitung waktu menuju 25 Desember 2027...</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: KUE ULANG TAHUN & TIUP LILIN HARAPAN
+         ====================================================================== -->
+    <section id="ritual-kue" class="section-card" aria-labelledby="cake-heading">
+      <span class="section-kicker">RITUAL UMUR <span data-bind="age">19</span> TAHUN</span>
+      <h2 id="cake-heading" class="section-title">Tiup Lilin Dulu Dong!</h2>
+      <p class="section-desc">
+        Ketik satu harapanmu buat umur <span data-bind="age">19</span> ini (atau simpen dalam hati juga boleh), terus matiin kelima lilinnya—bisa disentuh apinya, klik tombol tiup, atau <strong>tiup beneran lewat mic HP</strong>!
+      </p>
+
+      <div class="cake-grid">
+        <!-- SVG Cake Stage -->
+        <div class="cake-arena">
+          <div class="cake-top-status">
+            <span class="status-pill" id="candle-status-pill">Lilin Menyala: 5 / 5</span>
+            <span style="font-family:var(--font-mono); font-size:0.73rem; color:var(--ink-soft);">Klik api lilin untuk mematikan</span>
+          </div>
+
+          <div id="candle-bubble" class="candle-bubble" role="status" aria-live="polite"></div>
+
+          <svg id="party-cake-svg" viewBox="0 0 440 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kue ulang tahun dengan 5 lilin menyala">
+            <ellipse cx="220" cy="278" rx="160" ry="10" fill="#E8DEC8" />
+            <!-- Cake Stand -->
+            <path d="M170 274 L270 274 L256 248 L184 248 Z" fill="#F3EAD8" stroke="#1C1917" stroke-width="2" stroke-linejoin="round" />
+            <rect x="70" y="238" width="300" height="12" rx="6" fill="#FFFDF9" stroke="#1C1917" stroke-width="2" />
+
+            <!-- Bottom Sponge Layer -->
+            <rect x="92" y="162" width="256" height="76" rx="10" fill="#FFF6DF" stroke="#1C1917" stroke-width="2.2" />
+            <!-- Strawberry Cream Drip -->
+            <path d="M92 172 C92 165, 97 162, 104 162 L336 162 C343 162, 348 165, 348 172 L348 182
+                     C335 182, 335 196, 322 196 C309 196, 309 181, 296 181 C283 181, 283 196, 270 196
+                     C257 196, 257 181, 244 181 C231 181, 231 195, 220 195 C209 195, 209 181, 196 181
+                     C183 181, 183 196, 170 196 C157 196, 157 181, 144 181 C131 181, 131 196, 118 196
+                     C105 196, 105 182, 92 182 Z"
+                  fill="#D64B70" stroke="#1C1917" stroke-width="2" />
+
+            <!-- Age Plaque on Cake -->
+            <rect x="174" y="199" width="92" height="26" rx="6" fill="#FFFDF9" stroke="#1C1917" stroke-width="1.8" />
+            <text id="cake-age-badge" x="220" y="216" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-weight="700" font-size="12.5" fill="#1C1917">USIA 19</text>
+
+            <!-- Top Layer -->
+            <rect x="126" y="104" width="188" height="58" rx="8" fill="#FFFDF9" stroke="#1C1917" stroke-width="2.2" />
+            <path d="M126 112 C126 106, 130 104, 136 104 L304 104 C310 104, 314 106, 314 112 L314 121
+                     C302 121, 302 133, 290 133 C278 133, 278 120, 266 120 C254 120, 254 133, 242 133
+                     C230 133, 230 120, 220 120 C210 120, 210 133, 198 133 C186 133, 186 120, 174 120
+                     C162 120, 162 133, 150 133 C138 133, 138 121, 126 121 Z"
+                  fill="#F4C44E" stroke="#1C1917" stroke-width="2" />
+
+            <!-- Decorative Berries on Top -->
+            <circle cx="164" cy="101" r="6" fill="#E25B45" stroke="#1C1917" stroke-width="1.6" />
+            <circle cx="202" cy="101" r="6" fill="#E25B45" stroke="#1C1917" stroke-width="1.6" />
+            <circle cx="238" cy="101" r="6" fill="#E25B45" stroke="#1C1917" stroke-width="1.6" />
+            <circle cx="276" cy="101" r="6" fill="#E25B45" stroke="#1C1917" stroke-width="1.6" />
+
+            <!-- 5 Interactive Candles (with expanded finger-friendly touch hitboxes) -->
+            <g class="cake-candle" data-idx="0" tabindex="0" role="button" aria-label="Lilin 1">
+              <rect x="131" y="18" width="35" height="92" fill="transparent" />
+              <rect x="142" y="60" width="13" height="44" rx="2" fill="#EAEFFF" stroke="#1C1917" stroke-width="1.8" />
+              <line x1="142" y1="74" x2="155" y2="68" stroke="#2F5CE8" stroke-width="2.5" />
+              <line x1="142" y1="90" x2="155" y2="84" stroke="#2F5CE8" stroke-width="2.5" />
+              <line x1="148.5" y1="52" x2="148.5" y2="60" stroke="#1C1917" stroke-width="2" />
+              <g class="cake-smoke"><path d="M148 48 C143 40, 154 34, 148 25" fill="none" stroke="#78716C" stroke-width="1.8" stroke-linecap="round" /></g>
+              <g class="cake-flame" style="transform-origin: 148.5px 51px;">
+                <path d="M148.5 26 C156 36, 157 49, 148.5 51 C140 49, 141 36, 148.5 26 Z" fill="#E25B45" stroke="#1C1917" stroke-width="1.5" />
+                <path d="M148.5 34 C152 40, 152 47, 148.5 49 C145 47, 145 40, 148.5 34 Z" fill="#F4C44E" />
+              </g>
+            </g>
+
+            <g class="cake-candle" data-idx="1" tabindex="0" role="button" aria-label="Lilin 2">
+              <rect x="167" y="14" width="35" height="96" fill="transparent" />
+              <rect x="178" y="56" width="13" height="48" rx="2" fill="#E7F3EC" stroke="#1C1917" stroke-width="1.8" />
+              <line x1="178" y1="72" x2="191" y2="66" stroke="#3B7D5B" stroke-width="2.5" />
+              <line x1="178" y1="88" x2="191" y2="82" stroke="#3B7D5B" stroke-width="2.5" />
+              <line x1="184.5" y1="48" x2="184.5" y2="56" stroke="#1C1917" stroke-width="2" />
+              <g class="cake-smoke"><path d="M184 44 C179 36, 190 30, 184 21" fill="none" stroke="#78716C" stroke-width="1.8" stroke-linecap="round" /></g>
+              <g class="cake-flame" style="transform-origin: 184.5px 47px;">
+                <path d="M184.5 22 C192 32, 193 45, 184.5 47 C176 45, 177 32, 184.5 22 Z" fill="#E25B45" stroke="#1C1917" stroke-width="1.5" />
+                <path d="M184.5 30 C188 36, 188 43, 184.5 45 C181 43, 181 36, 184.5 30 Z" fill="#F4C44E" />
+              </g>
+            </g>
+
+            <!-- Center Golden Wish Candle -->
+            <g class="cake-candle" data-idx="2" tabindex="0" role="button" aria-label="Lilin Utama Harapan">
+              <rect x="203" y="6" width="35" height="104" fill="transparent" />
+              <rect x="213" y="48" width="15" height="56" rx="2" fill="#FEF7E1" stroke="#1C1917" stroke-width="2" />
+              <line x1="213" y1="64" x2="228" y2="58" stroke="#E25B45" stroke-width="2.6" />
+              <line x1="213" y1="80" x2="228" y2="74" stroke="#E25B45" stroke-width="2.6" />
+              <line x1="213" y1="96" x2="228" y2="90" stroke="#E25B45" stroke-width="2.6" />
+              <line x1="220.5" y1="39" x2="220.5" y2="48" stroke="#1C1917" stroke-width="2.2" />
+              <g class="cake-smoke"><path d="M220 35 C215 27, 226 20, 220 11" fill="none" stroke="#78716C" stroke-width="1.9" stroke-linecap="round" /></g>
+              <g class="cake-flame" style="transform-origin: 220.5px 38px;">
+                <circle cx="220.5" cy="25" r="15" fill="none" stroke="#F4C44E" stroke-width="1.3" stroke-dasharray="3 3" />
+                <path d="M220.5 11 C229 22, 230 36, 220.5 38 C211 36, 212 22, 220.5 11 Z" fill="#E25B45" stroke="#1C1917" stroke-width="1.7" />
+                <path d="M220.5 20 C225 27, 225 34, 220.5 36 C216 34, 216 27, 220.5 20 Z" fill="#F4C44E" />
+              </g>
+            </g>
+
+            <g class="cake-candle" data-idx="3" tabindex="0" role="button" aria-label="Lilin 4">
+              <rect x="239" y="14" width="35" height="96" fill="transparent" />
+              <rect x="250" y="56" width="13" height="48" rx="2" fill="#FCEAF0" stroke="#1C1917" stroke-width="1.8" />
+              <line x1="250" y1="72" x2="263" y2="66" stroke="#D64B70" stroke-width="2.5" />
+              <line x1="250" y1="88" x2="263" y2="82" stroke="#D64B70" stroke-width="2.5" />
+              <line x1="256.5" y1="48" x2="256.5" y2="56" stroke="#1C1917" stroke-width="2" />
+              <g class="cake-smoke"><path d="M256 44 C251 36, 262 30, 256 21" fill="none" stroke="#78716C" stroke-width="1.8" stroke-linecap="round" /></g>
+              <g class="cake-flame" style="transform-origin: 256.5px 47px;">
+                <path d="M256.5 22 C264 32, 265 45, 256.5 47 C248 45, 249 32, 256.5 22 Z" fill="#E25B45" stroke="#1C1917" stroke-width="1.5" />
+                <path d="M256.5 30 C260 36, 260 43, 256.5 45 C253 43, 253 36, 256.5 30 Z" fill="#F4C44E" />
+              </g>
+            </g>
+
+            <g class="cake-candle" data-idx="4" tabindex="0" role="button" aria-label="Lilin 5">
+              <rect x="274" y="18" width="35" height="92" fill="transparent" />
+              <rect x="285" y="60" width="13" height="44" rx="2" fill="#EAEFFF" stroke="#1C1917" stroke-width="1.8" />
+              <line x1="285" y1="74" x2="298" y2="68" stroke="#2F5CE8" stroke-width="2.5" />
+              <line x1="285" y1="90" x2="298" y2="84" stroke="#2F5CE8" stroke-width="2.5" />
+              <line x1="291.5" y1="52" x2="291.5" y2="60" stroke="#1C1917" stroke-width="2" />
+              <g class="cake-smoke"><path d="M291 48 C286 40, 297 34, 291 25" fill="none" stroke="#78716C" stroke-width="1.8" stroke-linecap="round" /></g>
+              <g class="cake-flame" style="transform-origin: 291.5px 51px;">
+                <path d="M291.5 26 C299 36, 300 49, 291.5 51 C283 49, 284 36, 291.5 26 Z" fill="#E25B45" stroke="#1C1917" stroke-width="1.5" />
+                <path d="M291.5 34 C295 40, 295 47, 291.5 49 C288 47, 288 40, 291.5 34 Z" fill="#F4C44E" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Wish Input & Blow Controls -->
+        <div class="wish-panel">
+          <div>
+            <label for="wish-input" style="display:block; font-weight:700; font-size:0.9rem; margin-bottom:6px;">
+              1. Tulis Harapanmu di Umur <span data-bind="age">19</span> Ini:
+            </label>
+            <input type="text" id="wish-input" class="input-box" placeholder="Tulis satu harapan paling pengen kesampaian tahun ini..." maxlength="160" />
+          </div>
+
+          <div>
+            <span style="display:block; font-weight:700; font-size:0.9rem; margin-bottom:8px;">
+              2. Tiup Kelima Lilinnya:
+            </span>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" id="btn-blow-candles" class="btn btn-coral" style="flex:1 1 150px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                </svg>
+                <span>Tiup Lilin Sekarang</span>
+              </button>
+              <button type="button" id="btn-reset-candles" class="btn">Nyalakan Lagi</button>
+            </div>
+          </div>
+
+          <div class="mic-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:0.84rem;">Tiup Pakai Mikrofon Asli</strong>
+              <button type="button" id="btn-mic-blow" class="btn btn-sm btn-marigold">Aktifkan Mic</button>
+            </div>
+            <div class="mic-bar-track">
+              <div id="mic-bar-fill" class="mic-bar-fill"></div>
+              <div class="mic-bar-marker" title="Batas hembusan napas"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.71rem; color:var(--ink-soft);">
+              <span id="mic-info-label">Mic belum aktif</span>
+              <span id="mic-vol-label">0%</span>
+            </div>
+          </div>
+
+          <div id="sealed-wish-card" class="sealed-wish-card" role="status">
+            <strong style="display:block; font-family:var(--font-serif); font-size:1.05rem; color:var(--sage); margin-bottom:4px;">
+              Amin! Harapan Ulang Tahunmu Resmi Terkunci!
+            </strong>
+            <p id="sealed-wish-text" style="margin:0; font-size:0.86rem; color:var(--ink); font-style:italic;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: PECAHKAN 6 BALON HARAPAN & DOA BAIK
+         ====================================================================== -->
+    <section id="sec-balloons" class="section-card" aria-labelledby="balloons-heading">
+      <div class="balloons-header">
+        <div>
+          <span class="section-kicker">BALON DOA &amp; HARAPAN</span>
+          <h2 id="balloons-heading" class="section-title">Pecahin 6 Balon Ini Satu-Satu!</h2>
+          <p class="section-desc">
+            Tiap balon isinya doa baik sama kupon spesial buat kamu di umur <span data-bind="age">19</span> ini. Sentuh atau klik aja balonnya!
+          </p>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="status-pill" id="balloon-count-pill">Terbuka: 0 / 6</span>
+          <button type="button" id="btn-reset-balloons" class="btn btn-sm">Tiup Balon Lagi</button>
+        </div>
+      </div>
+
+      <div id="balloons-grid" class="balloons-grid"></div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: BUKA KADO & SURAT UCAPAN TULUS
+         ====================================================================== -->
+    <section id="sec-gift" class="section-card" aria-labelledby="gift-heading">
+      <div style="text-align:center; max-width:600px; margin:0 auto;">
+        <span class="section-kicker">MAAF TELAT DIKIT • DIKIRIM <span data-bind="spokenTodayShort">HARI INI</span></span>
+        <h2 id="gift-heading" class="section-title">Ada Kado &amp; Surat Kecil Buat Kamu</h2>
+        <p class="section-desc" style="margin:0 auto;">
+          Coba buka kotaknya dulu ya—ada sedikit pesan tulus buat ngerayain ultahmu tanggal 25 Desember 2026 lalu.
+        </p>
+      </div>
+
+      <div class="gift-stage">
+        <!-- Interactive Closed / Half-Open Gift Box -->
+        <div id="gift-box-trigger" class="gift-interactive-box" tabindex="0" role="button" aria-label="Buka kotak kado surat ucapan">
+          <div id="gift-svg-stage" class="gift-wiggle">
+            <svg width="160" height="155" viewBox="0 0 160 155" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto; display:block;">
+              <!-- Ribbon Loops -->
+              <path d="M80 42 C60 14, 34 24, 52 44 C62 50, 74 45, 80 42 Z" fill="#F4C44E" stroke="#1C1917" stroke-width="2.2" />
+              <path d="M80 42 C100 14, 126 24, 108 44 C98 50, 86 45, 80 42 Z" fill="#F4C44E" stroke="#1C1917" stroke-width="2.2" />
+              <!-- Box Lid -->
+              <rect x="24" y="42" width="112" height="24" rx="5" fill="#E25B45" stroke="#1C1917" stroke-width="2.2" />
+              <!-- Box Base -->
+              <rect x="32" y="66" width="96" height="76" rx="6" fill="#E25B45" stroke="#1C1917" stroke-width="2.2" />
+              <!-- Vertical & Horizontal Gold Ribbons -->
+              <rect x="70" y="42" width="20" height="100" fill="#F4C44E" stroke="#1C1917" stroke-width="2" />
+              <rect x="32" y="94" width="96" height="18" fill="#F4C44E" stroke="#1C1917" stroke-width="2" />
+            </svg>
+          </div>
+          <p id="gift-prompt-title" style="font-family:var(--font-serif); font-size:1.18rem; font-weight:700; margin:14px 0 4px;">
+            Klik Kotak Kado Ini Untuk Membuka Pita!
+          </p>
+          <span id="gift-prompt-sub" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--ink-soft);">
+            [ KETUK 2X UNTUK MEMBUKA AMPLOP SURAT ]
+          </span>
+        </div>
+
+        <!-- Unfolded Heartfelt Birthday Letter -->
+        <article id="letter-paper" class="letter-paper" aria-label="Surat ucapan ulang tahun">
+          <div class="letter-top-row">
+            <div>
+              <span style="font-family:var(--font-mono); font-size:0.73rem; color:var(--ink-soft); text-transform:uppercase;">
+                ULTAH 25 DES 2026 • MAAF BARU TERKIRIM <span data-bind="spokenTodayDateOnly">HARI INI</span>
+              </span>
+              <h3 class="letter-salutation">
+                Buat <span data-bind="name">Nabila Rahyana Aji</span>, Selamat Umur <span data-bind="age">19</span>!
+              </h3>
+            </div>
+
+            <div class="postage-stamp" aria-hidden="true">
+              <span>MAAF TELAT</span>
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E25B45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span data-bind="spokenTodayShort">HARI INI</span>
+            </div>
+          </div>
+
+          <div id="letter-body-copy" class="letter-body-copy"></div>
+
+          <div class="letter-footer-row">
+            <div>
+              <span style="font-family:var(--font-mono); font-size:0.73rem; color:var(--ink-soft); text-transform:uppercase;">
+                Peluk hangat &amp; doa terbaik dari,
+              </span>
+              <div class="letter-signature" data-bind="sender">Sahabat Terdekatmu</div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" id="btn-virtual-hug" class="btn btn-coral">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <span>Kirim Peluk Virtual!</span>
+              </button>
+              <button type="button" id="btn-rewrap-gift" class="btn btn-sm">Bungkus Lagi</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       ANDROID & TABLET THUMB BOTTOM NAVIGATION DOCK
+       ======================================================================== -->
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Navigasi cepat bagian halaman">
+    <a href="#sec-hero" class="mob-nav-item active" data-nav-sec="sec-hero">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+      </svg>
+      <span>Ucapan</span>
+    </a>
+    <a href="#sec-stats" class="mob-nav-item" data-nav-sec="sec-stats">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="20" x2="18" y2="10"></line>
+        <line x1="12" y1="20" x2="12" y2="4"></line>
+        <line x1="6" y1="20" x2="6" y2="14"></line>
+      </svg>
+      <span>25 Des</span>
+    </a>
+    <a href="#ritual-kue" class="mob-nav-item" data-nav-sec="ritual-kue">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+      </svg>
+      <span>Tiup Kue</span>
+    </a>
+    <a href="#sec-balloons" class="mob-nav-item" data-nav-sec="sec-balloons">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="10" r="7"></circle>
+        <path d="M12 17v5"></path>
+      </svg>
+      <span>Balon</span>
+    </a>
+    <a href="#sec-gift" class="mob-nav-item" data-nav-sec="sec-gift">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 12 20 22 4 22 4 12"></polyline>
+        <rect x="2" y="7" width="20" height="5"></rect>
+        <line x1="12" y1="22" x2="12" y2="7"></line>
+        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+      </svg>
+      <span>Surat</span>
+    </a>
+  </nav>
+
+  <!-- ========================================================================
+       MODAL EDIT CEPAT (NAMA, USIA, FOTO, CAPTION & ISI SURAT)
+       ======================================================================== -->
+  <div id="edit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-modal-heading">
+    <div class="modal-box">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <h2 id="edit-modal-heading" style="margin:0; font-family:var(--font-serif); font-size:1.35rem;">
+          Sesuaikan Kejutan Ulang Tahun
+        </h2>
+        <button type="button" id="btn-close-edit" class="btn btn-sm" aria-label="Tutup jendela edit">Tutup</button>
+      </div>
+
+      <p style="margin:0 0 16px; font-size:0.84rem; color:var(--ink-muted);">
+        Ganti nama, usia, foto Polaroid, hingga isi surat ucapan. Tersimpan otomatis di browser ini!
+      </p>
+
+      <form id="edit-form">
+        <div style="display:grid; grid-template-columns: 1fr 110px; gap:10px;">
+          <div class="form-field">
+            <label for="inp-name">Nama yang Ulang Tahun</label>
+            <input type="text" id="inp-name" class="input-box" maxlength="45" required />
+          </div>
+          <div class="form-field">
+            <label for="inp-age">Usia (25 Des)</label>
+            <input type="number" id="inp-age" class="input-box" min="1" max="120" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="inp-caption">Caption Foto Polaroid</label>
+          <input type="text" id="inp-caption" class="input-box" maxlength="60" required />
+        </div>
+
+        <div class="form-field">
+          <label for="inp-photo-modal">Foto Polaroid (Pilih dari Galeri HP / Laptop)</label>
+          <input type="file" id="inp-photo-modal" accept="image/*" class="input-box" style="padding:7px;" />
+        </div>
+
+        <div class="form-field">
+          <label for="inp-sender">Nama Pengirim</label>
+          <input type="text" id="inp-sender" class="input-box" maxlength="50" required />
+        </div>
+
+        <div class="form-field">
+          <label for="inp-letter">Isi Surat Ucapan Tulus</label>
+          <textarea id="inp-letter" class="input-box" rows="5" maxlength="1600" required style="resize:vertical;"></textarea>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-top:10px; border-top:1.5px dashed rgba(28,25,23,0.2);">
+          <button type="button" id="btn-reset-defaults" class="btn btn-sm">Reset Awal</button>
+          <button type="submit" class="btn btn-coral">Simpan Kejutan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. SAFE STORAGE & TODAY'S LIVE DATE ENGINE
+         ====================================================================== */
+      const STORAGE_KEY = 'bday_casual_dec25_2026_v7';
+      const PHOTO_KEY = 'bday_surprise_photo_v2';
+
+      const CELEB_YEAR = 2026; /* Tanggal ulang tahun ke-19: Jumat, 25 Desember 2026 */
+      const BDAY_MONTH = 11;   /* Desember (0-indexed) */
+      const BDAY_DATE = 25;    /* 25 Desember */
+
+      const DEFAULT_DATA = {
+        name: 'Nabila Rahyana Aji',
+        age: 19,
+        caption: 'Edisi Sweet 19!',
+        sender: 'Sahabatmu',
+        letter:
+          'Halo! Selamat ulang tahun yang ke-19 ya!\n\nSebelumnya maaf banget ya baru sempet ngucapin dan ngirim kejutan kecil ini hari ini, padahal ulang tahunmu udah dari tanggal 25 Desember 2026. Bukan karena lupa kok, cuma pengen bikinin sesuatu yang beda dikit biar lebih berkesan, hehe.\n\nMakasih banyak ya udah jadi sahabat yang baik, sabar, dan selalu asik diajak ngobrol atau cerita apa aja. Nggak kerasa sekarang udah 19 tahun aja—angka terakhir di kepala satu! Semoga di umur yang baru ini kamu sehat terus, makin bahagia, dijauhin dari hal-hal yang bikin overthinking, dan semua urusan maupun rencana yang lagi kamu kejar sekarang dilancarin satu-satu.\n\nTetep semangat terus jalanin hari-harinya ya. Kalau lagi capek atau butuh temen cerita, inget aja selalu ada yang dukung kamu.\n\nSekali lagi maaf telat ngirimnya, dan selamat ulang tahun ke-19! Semoga hari ini dan seterusnya selalu penuh hal baik buat kamu!'
+      };
+
+      function getFirstName(fullName) {
+        const clean = (fullName || '').trim();
+        if (!clean) return 'Nabila';
+        return clean.split(/\s+/)[0];
+      }
+
+      function loadProfile() {
+        let saved = null;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch (e) {}
+        const merged = Object.assign({}, DEFAULT_DATA, saved || {});
+
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get('nama')) merged.name = params.get('nama').trim().slice(0, 45);
+          if (params.get('usia')) {
+            const n = parseInt(params.get('usia'), 10);
+            if (!isNaN(n) && n >= 1 && n <= 120) merged.age = n;
+          }
+          if (params.get('dari')) merged.sender = params.get('dari').trim().slice(0, 50);
+        } catch (e) {}
+        return merged;
+      }
+
+      function saveProfile(data) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      function loadPhoto() {
+        try {
+          return localStorage.getItem(PHOTO_KEY) || '';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function savePhoto(dataUrl) {
+        try {
+          if (dataUrl) localStorage.setItem(PHOTO_KEY, dataUrl);
+          else localStorage.removeItem(PHOTO_KEY);
+        } catch (e) {}
+      }
+
+      let state = loadProfile();
+      let photoDataUrl = loadPhoto();
+
+      const MONTHS_ID = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+      function isLeapYear(yr) {
+        return (yr % 4 === 0 && yr % 100 !== 0) || (yr % 400 === 0);
+      }
+
+      function getDec25Info() {
+        const now = new Date();
+        const celebYear = CELEB_YEAR; /* Locked to 2026: Jumat, 25 Desember 2026 */
+        const celebDate = new Date(celebYear, BDAY_MONTH, BDAY_DATE, 0, 0, 0);
+        const dayName = DAYS_ID[celebDate.getDay()]; /* Jumat */
+
+        const birthYear = celebYear - state.age;
+        const birthDate = new Date(birthYear, BDAY_MONTH, BDAY_DATE, 0, 0, 0);
+        const birthDayName = DAYS_ID[birthDate.getDay()];
+
+        /* Count exact leap days (Feb 29) experienced between 25 Dec birthYear and 25 Dec 2026 */
+        let leapCount = 0;
+        for (let y = birthYear + 1; y <= celebYear; y++) {
+          if (isLeapYear(y)) leapCount++;
+        }
+
+        /* Calendar days difference between today (midnight) and 25 Dec 2026 (midnight) */
+        const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+        const daysSinceCeleb = Math.round((todayMidnight.getTime() - celebDate.getTime()) / 86400000);
+
+        const todayDayName = DAYS_ID[now.getDay()];
+        const todayMonthName = MONTHS_ID[now.getMonth()];
+        const todayDD = String(now.getDate()).padStart(2, '0');
+        const todayMM = String(now.getMonth() + 1).padStart(2, '0');
+
+        return {
+          now: now,
+          celebYear: celebYear,
+          celebDate: celebDate,
+          daysSinceCeleb: daysSinceCeleb,
+          long: dayName + ', 25 Desember ' + celebYear,
+          dateOnly: '25 Desember ' + celebYear,
+          short: '25.12.' + celebYear,
+          spokenTodayLong: todayDayName + ', ' + now.getDate() + ' ' + todayMonthName + ' ' + now.getFullYear(),
+          spokenTodayDateOnly: now.getDate() + ' ' + todayMonthName + ' ' + now.getFullYear(),
+          spokenTodayShort: todayDD + '.' + todayMM + '.' + now.getFullYear(),
+          birthYear: birthYear,
+          birthYearShort: String(birthYear).slice(-2),
+          birthDate: birthDate,
+          birthDayName: birthDayName,
+          birthDateFull: birthDayName + ', 25 Desember ' + birthYear,
+          leapCount: leapCount
+        };
+      }
+
+      /* ======================================================================
+         2. TOAST NOTIFICATION HELPER
+         ====================================================================== */
+      const toastContainer = document.getElementById('toast-container');
+
+      function showToast(msg, type = 'default', ms = 3200) {
+        const el = document.createElement('div');
+        el.className = 'toast' + (type !== 'default' ? ' ' + type : '');
+        el.textContent = msg;
+        toastContainer.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.22s ease';
+          setTimeout(() => {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 240);
+        }, ms);
+      }
+
+      /* ======================================================================
+         3. WARM CELESTA / MUSIC-BOX WEB AUDIO SYNTHESIZER ("HAPPY BIRTHDAY")
+         ====================================================================== */
+      const MusicBox = (function () {
+        let ctx = null;
+        let isPlaying = false;
+        let timerIds = [];
+        let loopTimer = null;
+
+        function getCtx() {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!ctx) ctx = new AC();
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+          return ctx;
+        }
+
+        function playCelestaNote(freq, startOffset, duration, gainLevel = 0.11) {
+          const ac = getCtx();
+          if (!ac) return;
+          const t0 = ac.currentTime + startOffset;
+
+          /* Fundamental warm triangle */
+          const osc1 = ac.createOscillator();
+          /* Soft octave bell overtone */
+          const osc2 = ac.createOscillator();
+          const filter = ac.createBiquadFilter();
+          const gain = ac.createGain();
+          const overtoneGain = ac.createGain();
+
+          osc1.type = 'triangle';
+          osc1.frequency.setValueAtTime(freq, t0);
+
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(freq * 2, t0);
+          overtoneGain.gain.setValueAtTime(0.22, t0);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(2400, t0);
+
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(gainLevel, t0 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t0 + duration + 0.18);
+
+          osc1.connect(filter);
+          osc2.connect(overtoneGain);
+          overtoneGain.connect(filter);
+          filter.connect(gain);
+          gain.connect(ac.destination);
+
+          osc1.start(t0);
+          osc2.start(t0);
+          osc1.stop(t0 + duration + 0.22);
+          osc2.stop(t0 + duration + 0.22);
+        }
+
+        /* "Happy Birthday to You" in F Major (Melody + Warm Root Harmony) */
+        const SONG_NOTES = [
+          /* Phrase 1: Hap-py Birth-day to you */
+          { f: 261.63, beat: 0.0, dur: 0.34 },
+          { f: 261.63, beat: 0.38, dur: 0.18 },
+          { f: 293.66, beat: 0.6, dur: 0.55, bass: 174.61 },
+          { f: 261.63, beat: 1.2, dur: 0.55 },
+          { f: 349.23, beat: 1.8, dur: 0.55 },
+          { f: 329.63, beat: 2.4, dur: 1.05, bass: 130.81 },
+
+          /* Phrase 2: Hap-py Birth-day to you */
+          { f: 261.63, beat: 3.6, dur: 0.34 },
+          { f: 261.63, beat: 3.98, dur: 0.18 },
+          { f: 293.66, beat: 4.2, dur: 0.55, bass: 130.81 },
+          { f: 261.63, beat: 4.8, dur: 0.55 },
+          { f: 392.00, beat: 5.4, dur: 0.55 },
+          { f: 349.23, beat: 6.0, dur: 1.05, bass: 174.61 },
+
+          /* Phrase 3: Hap-py Birth-day dear Friend */
+          { f: 261.63, beat: 7.2, dur: 0.34 },
+          { f: 261.63, beat: 7.58, dur: 0.18 },
+          { f: 523.25, beat: 7.8, dur: 0.55, bass: 174.61 },
+          { f: 440.00, beat: 8.4, dur: 0.55 },
+          { f: 349.23, beat: 9.0, dur: 0.55 },
+          { f: 329.63, beat: 9.6, dur: 0.55, bass: 233.08 },
+          { f: 293.66, beat: 10.2, dur: 0.95 },
+
+          /* Phrase 4: Hap-py Birth-day to you! */
+          { f: 466.16, beat: 11.35, dur: 0.34 },
+          { f: 466.16, beat: 11.73, dur: 0.18 },
+          { f: 440.00, beat: 11.95, dur: 0.55, bass: 174.61 },
+          { f: 349.23, beat: 12.55, dur: 0.55 },
+          { f: 392.00, beat: 13.15, dur: 0.55, bass: 196.00 },
+          { f: 349.23, beat: 13.75, dur: 1.35, bass: 174.61 }
+        ];
+
+        function scheduleMelodyPass() {
+          if (!isPlaying) return;
+          SONG_NOTES.forEach((n) => {
+            playCelestaNote(n.f, n.beat, n.dur, 0.11);
+            if (n.bass) {
+              playCelestaNote(n.bass, n.beat, n.dur + 0.5, 0.055);
+            }
+          });
+          loopTimer = setTimeout(() => {
+            if (isPlaying) scheduleMelodyPass();
+          }, 15800);
+        }
+
+        function startMelody() {
+          if (isPlaying) return;
+          const ac = getCtx();
+          if (!ac) return;
+          isPlaying = true;
+          updateMusicUI();
+          scheduleMelodyPass();
+        }
+
+        function stopMelody() {
+          isPlaying = false;
+          if (loopTimer) {
+            clearTimeout(loopTimer);
+            loopTimer = null;
+          }
+          timerIds.forEach((id) => clearTimeout(id));
+          timerIds = [];
+          if (ctx && ctx.state === 'running') {
+            ctx.close().catch(() => {});
+            ctx = null;
+          }
+          updateMusicUI();
+        }
+
+        function toggleMelody() {
+          if (isPlaying) stopMelody();
+          else startMelody();
+          return isPlaying;
+        }
+
+        function playSwitchClick() {
+          const ac = getCtx();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(920, now);
+          osc.frequency.exponentialRampToValueAtTime(240, now + 0.045);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.055);
+        }
+
+        function playBalloonPop() {
+          const ac = getCtx();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const bufLen = Math.floor(ac.sampleRate * 0.09);
+          const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.25));
+          }
+          const noise = ac.createBufferSource();
+          noise.buffer = buf;
+          const filter = ac.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(750, now);
+          const gain = ac.createGain();
+          gain.gain.setValueAtTime(0.26, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ac.destination);
+          noise.start(now);
+        }
+
+        function playCelebrationChord() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            playCelestaNote(freq, i * 0.07, 0.75, 0.095);
+          });
+        }
+
+        function playSoftTap(freq = 580) {
+          playCelestaNote(freq, 0, 0.14, 0.06);
+        }
+
+        return {
+          startMelody,
+          stopMelody,
+          toggleMelody,
+          isPlaying: () => isPlaying,
+          playSwitchClick,
+          playBalloonPop,
+          playCelebrationChord,
+          playSoftTap
+        };
+      })();
+
+      const btnMusicToggle = document.getElementById('btn-music-toggle');
+      const musicBtnText = document.getElementById('music-btn-text');
+      const metaThemeColor = document.getElementById('meta-theme-color');
+      const isTouchDevice = Boolean(
+        (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+        'ontouchstart' in window ||
+        navigator.maxTouchPoints > 0
+      );
+
+      function triggerHaptic(pattern) {
+        try {
+          if (navigator.vibrate) {
+            navigator.vibrate(pattern);
+          }
+        } catch (e) {}
+      }
+
+      function setAndroidStatusBarColor(hex) {
+        if (metaThemeColor) {
+          metaThemeColor.setAttribute('content', hex);
+        }
+      }
+
+      function updateMusicUI() {
+        const active = MusicBox.isPlaying();
+        btnMusicToggle.classList.toggle('is-playing', active);
+        btnMusicToggle.setAttribute('aria-pressed', String(active));
+        musicBtnText.textContent = active ? 'Musik: ON' : 'Musik: OFF';
+      }
+
+      btnMusicToggle.addEventListener('click', () => {
+        triggerHaptic(10);
+        const active = MusicBox.toggleMelody();
+        showToast(active ? 'Memutar melodi Selamat Ulang Tahun!' : 'Musik ulang tahun dijeda.', 'default', 2000);
+      });
+
+      /* ======================================================================
+         4. CONFETTI PARTY CANNON ENGINE
+         ====================================================================== */
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+      let confettiItems = [];
+      let confettiFrame = null;
+
+      function syncConfettiSize() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', syncConfettiSize);
+      syncConfettiSize();
+
+      function burstConfetti(amount = 120) {
+        syncConfettiSize();
+        const colors = ['#E25B45', '#F4C44E', '#3B7D5B', '#D64B70', '#2F5CE8', '#FFFDF9'];
+        for (let i = 0; i < amount; i++) {
+          const fromLeft = i % 2 === 0;
+          confettiItems.push({
+            x: fromLeft ? window.innerWidth * 0.15 : window.innerWidth * 0.85,
+            y: window.innerHeight * 0.25 + (Math.random() - 0.5) * 80,
+            w: 7 + Math.random() * 7,
+            h: 5 + Math.random() * 6,
+            vx: (fromLeft ? 1 : -1) * (2 + Math.random() * 6.5) + (Math.random() - 0.5) * 3,
+            vy: -5 - Math.random() * 6.5,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.24,
+            color: colors[i % colors.length]
+          });
+        }
+        if (!confettiFrame) animateConfetti();
+      }
+
+      function animateConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiItems = confettiItems.filter((c) => c.y < confettiCanvas.height + 35);
+        confettiItems.forEach((c) => {
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vx *= 0.99;
+          c.vy += 0.18;
+          c.rot += c.vRot;
+
+          confettiCtx.save();
+          confettiCtx.translate(c.x, c.y);
+          confettiCtx.rotate(c.rot);
+          confettiCtx.fillStyle = c.color;
+          confettiCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          confettiCtx.strokeStyle = '#1C1917';
+          confettiCtx.lineWidth = 1;
+          confettiCtx.strokeRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          confettiCtx.restore();
+        });
+
+        if (confettiItems.length > 0) {
+          confettiFrame = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiFrame = null;
+        }
+      }
+
+      /* ======================================================================
+         5. STAGE 0: DARK ROOM SPOTLIGHT & LIGHT SWITCH REVEAL
+         ====================================================================== */
+      const darkRoom = document.getElementById('dark-room');
+      const roomFlash = document.getElementById('room-flash');
+      const btnLightSwitch = document.getElementById('btn-light-switch');
+
+      darkRoom.addEventListener('mousemove', (e) => {
+        darkRoom.style.setProperty('--spot-x', e.clientX + 'px');
+        darkRoom.style.setProperty('--spot-y', e.clientY + 'px');
+      });
+
+      darkRoom.addEventListener('touchstart', (e) => {
+        if (e.touches[0]) {
+          darkRoom.style.setProperty('--spot-x', e.touches[0].clientX + 'px');
+          darkRoom.style.setProperty('--spot-y', e.touches[0].clientY + 'px');
+        }
+      }, { passive: true });
+
+      darkRoom.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) {
+          darkRoom.style.setProperty('--spot-x', e.touches[0].clientX + 'px');
+          darkRoom.style.setProperty('--spot-y', e.touches[0].clientY + 'px');
+        }
+      }, { passive: true });
+
+      const switchHintLabel = document.getElementById('switch-hint-label');
+      if (switchHintLabel) {
+        switchHintLabel.textContent = isTouchDevice
+          ? '[ SENTUH SAKLAR UNTUK MENYALAKAN LAMPU ]'
+          : '[ KLIK SAKLAR UNTUK MENYALAKAN LAMPU ]';
+      }
+
+      btnLightSwitch.addEventListener('click', () => {
+        triggerHaptic([18, 28, 30]);
+        MusicBox.playSwitchClick();
+        roomFlash.classList.add('active');
+
+        setTimeout(() => {
+          darkRoom.classList.add('lights-on');
+          document.body.classList.add('party-started');
+          setAndroidStatusBarColor('#FAF5EC');
+          roomFlash.classList.remove('active');
+          burstConfetti(140);
+          MusicBox.startMelody();
+          showToast('Kejutan! Selamat ulang tahun ke-' + state.age + ' ya! Maaf telat dikit ngirimnya!', 'ok', 4200);
+        }, 180);
+      });
+
+      document.getElementById('btn-replay-dark').addEventListener('click', () => {
+        triggerHaptic(12);
+        MusicBox.stopMelody();
+        document.body.classList.remove('party-started');
+        setAndroidStatusBarColor('#161412');
+        darkRoom.classList.remove('lights-on');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-hero-confetti').addEventListener('click', () => {
+        triggerHaptic(16);
+        MusicBox.playCelebrationChord();
+        burstConfetti(110);
+      });
+
+      /* ======================================================================
+         6. REACTIVE DATA BINDING & LIVE SECONDS AGE COUNTER
+         ====================================================================== */
+      function formatNumberID(num) {
+        return Math.max(0, Math.floor(num)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function formatDecimalMillionsID(val) {
+        return val.toFixed(1).replace('.', ',');
+      }
+
+      function renderProfileBindings() {
+        const info = getDec25Info();
+
+        document.title = 'Selamat Ulang Tahun ke-' + state.age + '! (25 Desember 2026)';
+
+        document.querySelectorAll('[data-bind="name"]').forEach((el) => { el.textContent = state.name; });
+        document.querySelectorAll('[data-bind="age"]').forEach((el) => { el.textContent = String(state.age); });
+        document.querySelectorAll('[data-bind="caption"]').forEach((el) => { el.textContent = state.caption; });
+        document.querySelectorAll('[data-bind="sender"]').forEach((el) => { el.textContent = state.sender; });
+        document.querySelectorAll('[data-bind="bdayLong"]').forEach((el) => { el.textContent = info.long; });
+        document.querySelectorAll('[data-bind="bdayShort"]').forEach((el) => { el.textContent = info.short; });
+        document.querySelectorAll('[data-bind="spokenTodayLong"]').forEach((el) => { el.textContent = info.spokenTodayLong; });
+        document.querySelectorAll('[data-bind="spokenTodayDateOnly"]').forEach((el) => { el.textContent = info.spokenTodayDateOnly; });
+        document.querySelectorAll('[data-bind="spokenTodayShort"]').forEach((el) => { el.textContent = info.spokenTodayShort; });
+        document.querySelectorAll('[data-bind="bdayBadge"]').forEach((el) => {
+          el.textContent = '25 DES \'26 • SWEET ' + state.age;
+        });
+        document.querySelectorAll('[data-bind="birthYear"]').forEach((el) => { el.textContent = String(info.birthYear); });
+        document.querySelectorAll('[data-bind="birthYearShort"]').forEach((el) => { el.textContent = info.birthYearShort; });
+        document.querySelectorAll('[data-bind="birthDayName"]').forEach((el) => { el.textContent = info.birthDayName; });
+        document.querySelectorAll('[data-bind="birthDateFull"]').forEach((el) => { el.textContent = info.birthDateFull; });
+
+        /* Dynamic Dec 25, 2026 Statistics Cards */
+        const holidayTotal = state.age + 1;
+        const orbitMillionKm = state.age * 940;
+
+        document.getElementById('stat-inline-leaps').textContent = String(info.leapCount);
+        document.getElementById('stat-inline-leaps-2').textContent = String(info.leapCount);
+        document.getElementById('stat-holiday-badge').textContent = holidayTotal + 'x LIBUR';
+        document.getElementById('stat-holiday-count').textContent = holidayTotal + 'x Tanggal Merah';
+        document.getElementById('stat-holiday-inline').textContent = holidayTotal + ' kali';
+        document.getElementById('stat-orbit-km').textContent = formatNumberID(orbitMillionKm) + ' Juta km';
+
+        const cakeBadge = document.getElementById('cake-age-badge');
+        if (cakeBadge) cakeBadge.textContent = 'USIA ' + state.age;
+
+        const wishInp = document.getElementById('wish-input');
+        if (wishInp) {
+          wishInp.placeholder = 'Tulis satu harapan paling pengen kesampaian di umur ' + state.age + '...';
+        }
+
+        const letterBody = document.getElementById('letter-body-copy');
+        if (letterBody) letterBody.textContent = state.letter;
+
+        renderPhotoUI();
+        renderBalloons();
+        updateLiveAgeTicker();
+      }
+
+      function updateLiveAgeTicker() {
+        const info = getDec25Info();
+        const now = info.now;
+        const diffMs = Math.max(0, now.getTime() - info.birthDate.getTime());
+
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const totalMinutes = totalSeconds / 60;
+        const totalHours = Math.floor(totalSeconds / 3600);
+        const totalDays = Math.floor(totalHours / 24);
+        const totalMonths = state.age * 12;
+
+        document.getElementById('count-years').textContent = formatNumberID(state.age);
+        document.getElementById('count-months').textContent = formatNumberID(totalMonths);
+        document.getElementById('count-days').textContent = formatNumberID(totalDays);
+        document.getElementById('count-hours').textContent = formatNumberID(totalHours);
+        document.getElementById('count-seconds').textContent = formatNumberID(totalSeconds);
+
+        /* Elapsed hours/days into the brand-new age since 25 December 2026 00:00 */
+        const sinceCelebMs = Math.max(0, now.getTime() - info.celebDate.getTime());
+        const hoursIntoNewAge = Math.floor(sinceCelebMs / 3600000);
+        const daysIntoNewAge = info.daysSinceCeleb;
+
+        const heroBannerText = document.getElementById('hero-bday-banner-text');
+        const hplusTag = document.getElementById('stat-hplus-tag');
+        const sinceBdayBig = document.getElementById('stat-since-bday');
+        const milestoneTitle = document.getElementById('milestone-hplus-title');
+        const milestoneDesc = document.getElementById('milestone-hplus-desc');
+        const subjectPill = document.getElementById('stat-subject-pill');
+
+        subjectPill.textContent = 'EDISI ' + state.age + ' TAHUN • 25/12';
+
+        if (daysIntoNewAge > 0) {
+          heroBannerText.textContent =
+            'ULTAH 25 DES 2026 • MAAF BARU DIKIRIM HARI INI (' + info.spokenTodayDateOnly.toUpperCase() + ')';
+          hplusTag.textContent = 'MAAF TELAT H+' + daysIntoNewAge;
+          sinceBdayBig.textContent = '+' + formatNumberID(daysIntoNewAge) + ' Hari (' + formatNumberID(hoursIntoNewAge) + ' Jam)';
+          milestoneTitle.textContent = 'MAAF BARU DIKIRIM • ' + info.spokenTodayDateOnly.toUpperCase();
+          milestoneDesc.textContent =
+            'Maaf ya baru kekirim hari ini (lewat ' + formatNumberID(daysIntoNewAge) +
+            ' hari dari 25 Des 2026), tapi doa baik buat umur ke-' + state.age + ' kamu tetep full 100%!';
+        } else if (daysIntoNewAge === 0) {
+          heroBannerText.textContent = 'PAS HARI INI • JUMAT, 25 DESEMBER 2026';
+          hplusTag.textContent = 'HARI-H • 25 DES 2026';
+          sinceBdayBig.textContent = '+' + formatNumberID(hoursIntoNewAge) + ' Jam';
+          milestoneTitle.textContent = 'DIKIRIM HARI INI • 25 DES 2026';
+          milestoneDesc.textContent = 'Pas banget hari ini resmi masuk umur ke-' + state.age + ' di tanggal 25 Desember 2026!';
+        } else {
+          heroBannerText.textContent = 'ULTAH 25 DES 2026 • MAAF BARU DIKIRIM HARI INI';
+          hplusTag.textContent = 'EDISI 25 DES 2026';
+          sinceBdayBig.textContent = '25 Des 2026';
+          milestoneTitle.textContent = 'MAAF BARU DIKIRIM • ' + info.spokenTodayDateOnly.toUpperCase();
+          milestoneDesc.textContent = 'Maaf ya baru sempet ngirim kejutan kecil buat ultah ke-' + state.age + ' kamu hari ini!';
+        }
+
+        /* Live Biometrics since 25 December birthYear */
+        const heartbeatsMillions = (totalMinutes * 76) / 1e6;
+        const breathsMillions = (totalMinutes * 16) / 1e6;
+        document.getElementById('stat-heartbeats').textContent = '~' + formatDecimalMillionsID(heartbeatsMillions) + ' Juta';
+        document.getElementById('stat-breaths').textContent = '~' + formatDecimalMillionsID(breathsMillions) + ' juta';
+
+        /* Countdown to next 25 December (25 Desember 2027) */
+        const countdownEl = document.getElementById('next-dec25-countdown');
+        let nextYear = Math.max(2027, now.getFullYear());
+        if (now.getMonth() === BDAY_MONTH && now.getDate() > BDAY_DATE && nextYear === now.getFullYear()) {
+          nextYear += 1;
+        }
+        const nextDec25 = new Date(nextYear, BDAY_MONTH, BDAY_DATE, 0, 0, 0);
+        const remSec = Math.max(0, Math.floor((nextDec25.getTime() - now.getTime()) / 1000));
+        const remDays = Math.floor(remSec / 86400);
+        const remHours = Math.floor((remSec % 86400) / 3600);
+        const remMins = Math.floor((remSec % 3600) / 60);
+        countdownEl.textContent =
+          'Menuju 25 Desember ' + nextYear + ': ' +
+          remDays + ' hari ' + remHours + ' jam ' + remMins + ' menit lagi';
+      }
+
+      setInterval(updateLiveAgeTicker, 1000);
+
+      /* ======================================================================
+         7. POLAROID PHOTO UPLOAD & COMPRESSION (FITS LOCALSTORAGE SAFELY)
+         ====================================================================== */
+      const polaroidImg = document.getElementById('polaroid-img');
+      const polaroidDefaultArt = document.getElementById('polaroid-default-art');
+      const btnRemovePhoto = document.getElementById('btn-remove-photo');
+      const hiddenPhotoInput = document.getElementById('hidden-photo-input');
+
+      function renderPhotoUI() {
+        if (photoDataUrl) {
+          polaroidImg.src = photoDataUrl;
+          polaroidImg.style.display = 'block';
+          polaroidDefaultArt.style.display = 'none';
+          btnRemovePhoto.style.display = 'inline-flex';
+        } else {
+          polaroidImg.removeAttribute('src');
+          polaroidImg.style.display = 'none';
+          polaroidDefaultArt.style.display = 'block';
+          btnRemovePhoto.style.display = 'none';
+        }
+      }
+
+      function processImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const maxDim = 620;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const cctx = c.getContext('2d');
+            cctx.drawImage(img, 0, 0, w, h);
+            const compressed = c.toDataURL('image/jpeg', 0.82);
+            photoDataUrl = compressed;
+            savePhoto(photoDataUrl);
+            renderPhotoUI();
+            MusicBox.playSoftTap(700);
+            showToast('Foto Polaroid ulang tahun berhasil dipasang!', 'ok');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById('btn-quick-photo').addEventListener('click', () => {
+        hiddenPhotoInput.click();
+      });
+
+      hiddenPhotoInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          processImageFile(e.target.files[0]);
+          e.target.value = '';
+        }
+      });
+
+      btnRemovePhoto.addEventListener('click', () => {
+        photoDataUrl = '';
+        savePhoto('');
+        renderPhotoUI();
+        showToast('Foto Polaroid dikembalikan ke ilustrasi ulang tahun.', 'default', 2200);
+      });
+
+      /* ======================================================================
+         8. BIRTHDAY CAKE CANDLES & MICROPHONE BLOW SENSOR
+         ====================================================================== */
+      const candleEls = Array.from(document.querySelectorAll('.cake-candle'));
+      const candleStatusPill = document.getElementById('candle-status-pill');
+      const candleBubble = document.getElementById('candle-bubble');
+      const wishInput = document.getElementById('wish-input');
+      const sealedWishCard = document.getElementById('sealed-wish-card');
+      const sealedWishText = document.getElementById('sealed-wish-text');
+
+      let litState = [true, true, true, true, true];
+      let centerTeasedOnce = false;
+      let centerBusy = false;
+      let wishCompleted = false;
+
+      function syncCandlesUI() {
+        let count = 0;
+        candleEls.forEach((el, i) => {
+          if (litState[i]) count++;
+          el.classList.toggle('extinguished', !litState[i]);
+        });
+        candleStatusPill.textContent = 'Lilin Menyala: ' + count + ' / 5';
+
+        if (count === 0 && !centerBusy && !wishCompleted) {
+          wishCompleted = true;
+          candleBubble.textContent = 'Asik! Semua lilinnya udah padam!';
+          candleBubble.classList.add('visible');
+
+          const customWish = wishInput.value.trim();
+          sealedWishText.textContent = customWish
+            ? '"' + customWish + '"'
+            : '"Semoga di umur ke-' + state.age + ' ini kamu selalu sehat, bahagia terus, dan semua yang lagi diusahain cepet kesampaian!"';
+          sealedWishCard.classList.add('visible');
+
+          triggerHaptic([25, 42, 36]);
+          MusicBox.playCelebrationChord();
+          burstConfetti(150);
+          showToast('Selamat ulang tahun ke-' + state.age + '! Semoga semua harapanmu terkabul ya!', 'ok', 4000);
+        }
+      }
+
+      function animateCandleSmoke(idx) {
+        const el = candleEls[idx];
+        if (!el) return;
+        el.classList.remove('smoke-active');
+        void el.offsetWidth;
+        el.classList.add('smoke-active');
+      }
+
+      function blowSingleCandle(idx) {
+        if (!litState[idx]) return;
+        triggerHaptic(14);
+
+        if (idx === 2 && !centerTeasedOnce) {
+          if (centerBusy) return;
+          litState[2] = false;
+          animateCandleSmoke(2);
+          MusicBox.playSoftTap(440);
+          syncCandlesUI();
+
+          centerBusy = true;
+          setTimeout(() => {
+            litState[2] = true;
+            centerTeasedOnce = true;
+            centerBusy = false;
+            candleBubble.textContent = 'Eits, nyala lagi! Pastikan doanya udah mantep dulu, baru tiup sekali lagi ya!';
+            candleBubble.classList.add('visible');
+            MusicBox.playSoftTap(660);
+            syncCandlesUI();
+          }, 520);
+          return;
+        }
+
+        litState[idx] = false;
+        animateCandleSmoke(idx);
+        MusicBox.playSoftTap(520 + idx * 40);
+        syncCandlesUI();
+      }
+
+      candleEls.forEach((el, idx) => {
+        el.addEventListener('click', () => blowSingleCandle(idx));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            blowSingleCandle(idx);
+          }
+        });
+      });
+
+      function blowGustAll() {
+        if (centerBusy) return;
+        if (!litState.some(Boolean)) {
+          showToast('Semua lilin sudah padam! Klik "Nyalakan Lagi" jika ingin mengulang.', 'default', 2200);
+          return;
+        }
+        [0, 1, 3, 4].forEach((i) => {
+          if (litState[i]) {
+            litState[i] = false;
+            animateCandleSmoke(i);
+          }
+        });
+        if (litState[2]) {
+          blowSingleCandle(2);
+        } else {
+          syncCandlesUI();
+        }
+      }
+
+      document.getElementById('btn-blow-candles').addEventListener('click', blowGustAll);
+
+      document.getElementById('btn-reset-candles').addEventListener('click', () => {
+        litState = [true, true, true, true, true];
+        centerTeasedOnce = false;
+        centerBusy = false;
+        wishCompleted = false;
+        candleBubble.classList.remove('visible');
+        sealedWishCard.classList.remove('visible');
+        candleEls.forEach((el) => el.classList.remove('smoke-active'));
+        MusicBox.playSoftTap(640);
+        syncCandlesUI();
+      });
+
+      /* Microphone Breath Detection */
+      let micStream = null;
+      let micCtx = null;
+      let micAnalyser = null;
+      let micFrame = null;
+      let lastGustTs = 0;
+
+      const btnMicBlow = document.getElementById('btn-mic-blow');
+      const micBarFill = document.getElementById('mic-bar-fill');
+      const micInfoLabel = document.getElementById('mic-info-label');
+      const micVolLabel = document.getElementById('mic-vol-label');
+
+      function stopMicSensor() {
+        if (micFrame) cancelAnimationFrame(micFrame);
+        micFrame = null;
+        if (micStream) {
+          micStream.getTracks().forEach((t) => t.stop());
+          micStream = null;
+        }
+        if (micCtx) {
+          micCtx.close().catch(() => {});
+          micCtx = null;
+        }
+        micAnalyser = null;
+        micBarFill.style.width = '0%';
+        micVolLabel.textContent = '0%';
+        btnMicBlow.textContent = 'Aktifkan Mic';
+        micInfoLabel.textContent = 'Mic nonaktif';
+      }
+
+      async function startMicSensor() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          micInfoLabel.textContent = 'Mic tidak didukung browser ini';
+          showToast('Browser tidak mendukung akses mikrofon. Gunakan tombol "Tiup Lilin Sekarang" ya!', 'warn');
+          return;
+        }
+        try {
+          micInfoLabel.textContent = 'Meminta izin mikrofon...';
+          let stream;
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+            });
+          } catch (e) {
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          }
+
+          micStream = stream;
+          const AC = window.AudioContext || window.webkitAudioContext;
+          micCtx = new AC();
+          const src = micCtx.createMediaStreamSource(stream);
+          micAnalyser = micCtx.createAnalyser();
+          micAnalyser.fftSize = 256;
+          src.connect(micAnalyser);
+
+          btnMicBlow.textContent = 'Matikan Mic';
+          micInfoLabel.textContent = 'Tiup ke arah mikrofon HP/Laptop!';
+          showToast('Mikrofon siap! Tiup ke arah mikrofon untuk memadamkan lilin.', 'ok');
+
+          const buf = new Uint8Array(micAnalyser.frequencyBinCount);
+          function loop() {
+            if (!micAnalyser) return;
+            micAnalyser.getByteTimeDomainData(buf);
+            let sum = 0;
+            for (let i = 0; i < buf.length; i++) {
+              const v = (buf[i] - 128) / 128;
+              sum += v * v;
+            }
+            const rms = Math.sqrt(sum / buf.length);
+            const level = Math.min(100, Math.round(rms * 285));
+            micBarFill.style.width = level + '%';
+            micBarFill.style.backgroundColor = level >= 40 ? 'var(--coral)' : 'var(--sage)';
+            micVolLabel.textContent = level + '%';
+
+            const now = Date.now();
+            if (level >= 40 && now - lastGustTs > 1200 && litState.some(Boolean)) {
+              lastGustTs = now;
+              blowGustAll();
+            }
+            micFrame = requestAnimationFrame(loop);
+          }
+          loop();
+        } catch (err) {
+          stopMicSensor();
+          micInfoLabel.textContent = 'Izin mic ditolak — pakai tombol tiup ya!';
+          showToast('Akses mikrofon ditolak. Kamu tetap bisa klik api lilinnya atau klik "Tiup Lilin Sekarang"!', 'warn');
+        }
+      }
+
+      btnMicBlow.addEventListener('click', () => {
+        if (micStream) stopMicSensor();
+        else startMicSensor();
+      });
+
+      /* ======================================================================
+         9. POP 6 BIRTHDAY WISH BALLOONS
+         ====================================================================== */
+      function getBalloonsData() {
+        return [
+          {
+            color: '#E25B45',
+            tag: 'DOA #01',
+            title: 'Sehat & Nggak Gampang Tumbang',
+            text: 'Semoga badan sehat terus, tidur nyenyak, dan tetep fit walau kegiatan lagi padat-padatnya!'
+          },
+          {
+            color: '#F4C44E',
+            tag: 'DOA #02',
+            title: 'Semua Urusan Dilancarin',
+            text: 'Di umur ' + state.age + ' ini, semoga tugas, rencana, dan target yang lagi kamu kejar dipermudah jalannya satu-satu.'
+          },
+          {
+            color: '#3B7D5B',
+            tag: 'DOA #03',
+            title: 'Hati Adem & Anti Drama',
+            text: 'Dijauhin dari hal-hal yang bikin pusing sendiri dan selalu dikelilingi temen-temen yang beneran tulus.'
+          },
+          {
+            color: '#2F5CE8',
+            tag: 'DOA #04',
+            title: 'Rezeki & Dompet Aman',
+            text: 'Semoga rezeki ngalir lancar terus, saldo aman terkendali, dan selalu cukup buat jajan makanan favorit!'
+          },
+          {
+            color: '#D64B70',
+            tag: 'KUPON #05',
+            title: 'Tiket Bebas Wacana',
+            text: 'Bebas nagih jalan bareng, jajan enak, atau sesi curhat panjang kapan aja—kali ini beneran anti wacana!'
+          },
+          {
+            color: '#E25B45',
+            tag: 'DOA #06',
+            title: 'Tetep Jadi Kamu yang Asik',
+            text: 'Jangan berubah ya, tetep jadi orang yang hangat, seru, dan apa adanya. Bahagia terus pokoknya!'
+          }
+        ];
+      }
+
+      let poppedSet = new Set();
+      const balloonsGrid = document.getElementById('balloons-grid');
+      const balloonCountPill = document.getElementById('balloon-count-pill');
+
+      function createBalloonSVG(fillColor) {
+        return (
+          '<svg width="78" height="114" viewBox="0 0 78 114" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+            '<path d="M39 76 Q34 92 42 102 Q46 108 38 113" stroke="#1C1917" stroke-width="1.7" fill="none" stroke-linecap="round" />' +
+            '<polygon points="35,76 43,76 39,70" fill="' + fillColor + '" stroke="#1C1917" stroke-width="1.7" />' +
+            '<ellipse cx="39" cy="38" rx="29" ry="34" fill="' + fillColor + '" stroke="#1C1917" stroke-width="2" />' +
+            '<path d="M23 22 C25 15, 31 12, 35 12" stroke="#FFFDF9" stroke-width="2.5" stroke-linecap="round" opacity="0.75" />' +
+          '</svg>'
+        );
+      }
+
+      function renderBalloons() {
+        const items = getBalloonsData();
+        balloonsGrid.innerHTML = '';
+        items.forEach((b, idx) => {
+          const isPopped = poppedSet.has(idx);
+          const slot = document.createElement('div');
+          slot.className = 'balloon-slot' + (isPopped ? '' : ' unpopped');
+
+          if (!isPopped) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'balloon-svg-btn';
+            btn.setAttribute('aria-label', 'Pecahkan balon harapan ' + (idx + 1));
+            const tapVerb = isTouchDevice ? 'Sentuh untuk pecahkan!' : 'Klik untuk pecahkan!';
+            btn.innerHTML = createBalloonSVG(b.color) + '<span class="balloon-tap-label">' + tapVerb + '</span>';
+            slot.appendChild(btn);
+
+            slot.addEventListener('click', () => {
+              triggerHaptic(22);
+              poppedSet.add(idx);
+              MusicBox.playBalloonPop();
+              renderBalloons();
+              if (poppedSet.size === items.length) {
+                triggerHaptic([25, 40, 35]);
+                MusicBox.playCelebrationChord();
+                burstConfetti(120);
+                showToast('Semua balon doa udah kebuka! Semoga terkabul semua ya!', 'ok', 3600);
+              }
+            });
+          } else {
+            const wrap = document.createElement('div');
+            wrap.className = 'wish-reveal-content';
+            wrap.innerHTML =
+              '<span class="wish-badge"></span>' +
+              '<h3 class="wish-card-title"></h3>' +
+              '<p class="wish-card-text"></p>';
+            wrap.querySelector('.wish-badge').textContent = b.tag;
+            wrap.querySelector('.wish-card-title').textContent = b.title;
+            wrap.querySelector('.wish-card-text').textContent = b.text;
+            slot.appendChild(wrap);
+          }
+
+          balloonsGrid.appendChild(slot);
+        });
+
+        balloonCountPill.textContent = 'Terbuka: ' + poppedSet.size + ' / ' + items.length;
+      }
+
+      document.getElementById('btn-reset-balloons').addEventListener('click', () => {
+        poppedSet.clear();
+        MusicBox.playSoftTap(620);
+        renderBalloons();
+      });
+
+      /* ======================================================================
+         10. 2-STEP UNBOXING GIFT BOX -> WAX ENVELOPE -> PRINTED LETTER
+         ====================================================================== */
+      const giftBoxTrigger = document.getElementById('gift-box-trigger');
+      const giftSvgStage = document.getElementById('gift-svg-stage');
+      const giftPromptTitle = document.getElementById('gift-prompt-title');
+      const giftPromptSub = document.getElementById('gift-prompt-sub');
+      const letterPaper = document.getElementById('letter-paper');
+      let giftStep = 0;
+
+      const ENVELOPE_SVG =
+        '<svg width="164" height="130" viewBox="0 0 164 130" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto; display:block;">' +
+          '<rect x="14" y="22" width="136" height="92" rx="8" fill="#FFFDF9" stroke="#1C1917" stroke-width="2.2" />' +
+          '<path d="M16 25 L82 76 L148 25" fill="#F3EAD8" stroke="#1C1917" stroke-width="2.2" stroke-linejoin="round" />' +
+          '<circle cx="82" cy="74" r="16" fill="#E25B45" stroke="#1C1917" stroke-width="2" />' +
+          '<path d="M82 68 C79 65, 74 67, 74 72 C74 77, 82 82, 82 82 C82 82, 90 77, 90 72 C90 67, 85 65, 82 68 Z" fill="#FFFDF9" />' +
+        '</svg>';
+
+      const CLOSED_GIFT_SVG = giftSvgStage.innerHTML;
+
+      function advanceGiftUnwrap() {
+        if (giftStep === 0) {
+          giftStep = 1;
+          triggerHaptic([16, 28, 22]);
+          MusicBox.playSoftTap(680);
+          giftSvgStage.classList.remove('gift-wiggle');
+          giftSvgStage.innerHTML = ENVELOPE_SVG;
+          giftPromptTitle.textContent = 'Pita Terbuka! Ada Amplop Bersegel di Dalamnya...';
+          giftPromptSub.textContent = isTouchDevice
+            ? '[ SENTUH SEKALI LAGI UNTUK MEMBUKA SURAT ]'
+            : '[ KLIK SEKALI LAGI UNTUK MEMBUKA SURAT UCAPAN ]';
+        } else if (giftStep === 1) {
+          giftStep = 2;
+          triggerHaptic([24, 40, 36]);
+          MusicBox.playCelebrationChord();
+          burstConfetti(100);
+          giftBoxTrigger.style.display = 'none';
+          letterPaper.classList.add('open');
+        }
+      }
+
+      giftBoxTrigger.addEventListener('click', advanceGiftUnwrap);
+      giftBoxTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          advanceGiftUnwrap();
+        }
+      });
+
+      document.getElementById('btn-rewrap-gift').addEventListener('click', () => {
+        giftStep = 0;
+        letterPaper.classList.remove('open');
+        giftSvgStage.innerHTML = CLOSED_GIFT_SVG;
+        giftSvgStage.classList.add('gift-wiggle');
+        giftPromptTitle.textContent = 'Klik Kotak Kado Ini Untuk Membuka Pita!';
+        giftPromptSub.textContent = '[ KETUK 2X UNTUK MEMBUKA AMPLOP SURAT ]';
+        giftBoxTrigger.style.display = 'block';
+        MusicBox.playSoftTap(520);
+      });
+
+      document.getElementById('btn-virtual-hug').addEventListener('click', () => {
+        triggerHaptic([20, 35, 30]);
+        MusicBox.playCelebrationChord();
+        burstConfetti(130);
+        showToast('Peluk jauh terkirim! Sekali lagi selamat ulang tahun ya!', 'ok', 3500);
+      });
+
+      /* ======================================================================
+         11. QUICK CUSTOMIZATION MODAL (NAMA, USIA, FOTO, CAPTION, SURAT)
+         ====================================================================== */
+      const editModal = document.getElementById('edit-modal');
+      const inpName = document.getElementById('inp-name');
+      const inpAge = document.getElementById('inp-age');
+      const inpCaption = document.getElementById('inp-caption');
+      const inpPhotoModal = document.getElementById('inp-photo-modal');
+      const inpSender = document.getElementById('inp-sender');
+      const inpLetter = document.getElementById('inp-letter');
+
+      function openEditModal() {
+        inpName.value = state.name;
+        inpAge.value = String(state.age);
+        inpCaption.value = state.caption;
+        inpSender.value = state.sender;
+        inpLetter.value = state.letter;
+        inpPhotoModal.value = '';
+        editModal.classList.add('open');
+      }
+
+      function closeEditModal() {
+        editModal.classList.remove('open');
+      }
+
+      document.getElementById('btn-open-edit').addEventListener('click', () => {
+        MusicBox.playSoftTap(600);
+        openEditModal();
+      });
+
+      document.getElementById('btn-close-edit').addEventListener('click', closeEditModal);
+      editModal.addEventListener('click', (e) => {
+        if (e.target === editModal) closeEditModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeEditModal();
+      });
+
+      inpPhotoModal.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          processImageFile(e.target.files[0]);
+        }
+      });
+
+      document.getElementById('edit-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nextAge = parseInt(inpAge.value, 10);
+        state = {
+          name: inpName.value.trim() || DEFAULT_DATA.name,
+          age: (!isNaN(nextAge) && nextAge >= 1 && nextAge <= 120) ? nextAge : DEFAULT_DATA.age,
+          caption: inpCaption.value.trim() || DEFAULT_DATA.caption,
+          sender: inpSender.value.trim() || DEFAULT_DATA.sender,
+          letter: inpLetter.value.trim() || DEFAULT_DATA.letter
+        };
+        saveProfile(state);
+        renderProfileBindings();
+        MusicBox.playCelebrationChord();
+        closeEditModal();
+        showToast('Kejutan ulang tahun untuk ' + state.name + ' berhasil disimpan!', 'ok');
+      });
+
+      document.getElementById('btn-reset-defaults').addEventListener('click', () => {
+        state = Object.assign({}, DEFAULT_DATA);
+        photoDataUrl = '';
+        saveProfile(state);
+        savePhoto('');
+        inpName.value = state.name;
+        inpAge.value = String(state.age);
+        inpCaption.value = state.caption;
+        inpSender.value = state.sender;
+        inpLetter.value = state.letter;
+        renderProfileBindings();
+        showToast('Pengaturan dikembalikan ke awal.', 'default', 2200);
+      });
+
+      /* ======================================================================
+         12. ANDROID & TABLET BOTTOM NAV SCROLL-SPY + PWA MANIFEST
+         ====================================================================== */
+      const navItems = Array.from(document.querySelectorAll('#mobile-bottom-nav .mob-nav-item'));
+      navItems.forEach((link) => {
+        link.addEventListener('click', () => {
+          triggerHaptic(8);
+          navItems.forEach((n) => n.classList.toggle('active', n === link));
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observedIds = ['sec-hero', 'sec-stats', 'ritual-kue', 'sec-balloons', 'sec-gift'];
+        const spyObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navItems.forEach((item) => {
+                item.classList.toggle('active', item.getAttribute('data-nav-sec') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-32% 0px -55% 0px', threshold: 0.01 });
+
+        observedIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) spyObserver.observe(el);
+        });
+      }
+
+      function setupAndroidPWAManifest() {
+        try {
+          function buildAppIcon(size) {
+            const c = document.createElement('canvas');
+            c.width = size;
+            c.height = size;
+            const g = c.getContext('2d');
+            const s = size / 64;
+            g.fillStyle = '#F4C44E';
+            g.fillRect(0, 0, size, size);
+            g.strokeStyle = '#1C1917';
+            g.lineWidth = 4 * s;
+            g.strokeRect(2 * s, 2 * s, 60 * s, 60 * s);
+            g.fillStyle = '#FFFDF9';
+            g.fillRect(12 * s, 31 * s, 40 * s, 20 * s);
+            g.strokeRect(12 * s, 31 * s, 40 * s, 20 * s);
+            g.fillStyle = '#E25B45';
+            g.beginPath();
+            g.arc(32 * s, 19 * s, 6.5 * s, 0, Math.PI * 2);
+            g.fill();
+            g.stroke();
+            g.fillStyle = '#1C1917';
+            g.font = 'bold ' + Math.round(9.5 * s) + 'px monospace';
+            g.textAlign = 'center';
+            g.textBaseline = 'middle';
+            g.fillText('25 DES', 32 * s, 41 * s);
+            return c.toDataURL('image/png');
+          }
+
+          const manifestObj = {
+            name: 'Kejutan Ulang Tahun ke-19 (25 Desember 2026)',
+            short_name: 'Sweet 19!',
+            description: 'Kejutan Ulang Tahun 25 Desember 2026',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#FAF5EC',
+            theme_color: '#FAF5EC',
+            icons: [
+              { src: buildAppIcon(192), sizes: '192x192', type: 'image/png' },
+              { src: buildAppIcon(512), sizes: '512x512', type: 'image/png' }
+            ]
+          };
+
+          const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          const manifestLink = document.getElementById('pwa-manifest-link');
+          if (manifestLink) {
+            manifestLink.setAttribute('href', URL.createObjectURL(blob));
+          }
+        } catch (e) {}
+      }
+
+      /* ======================================================================
+         13. INITIALIZE EXPERIENCE
+         ====================================================================== */
+      setupAndroidPWAManifest();
+      renderProfileBindings();
+      renderBalloons();
+      syncCandlesUI();
+    })();
+  </script>
+</body>
+</html>
